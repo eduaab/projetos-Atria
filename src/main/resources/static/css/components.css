@@ -247,8 +247,9 @@
 .info { background: var(--cor-superficie); border-radius: var(--raio-cartao); padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
 .info span { font-size: 0.78rem; color: var(--cor-texto-suave); text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
 .info strong { overflow-wrap: anywhere; }
-.frase-resumo { background: var(--cor-superficie); border-radius: var(--raio-cartao); padding: 0.9rem 1.2rem; font-weight: 600; border-left: 5px solid var(--cor-terracota); }
-.frase-resumo--ok { border-left-color: var(--cor-sucesso); }
+/* Frase-resumo (provisório no Figma): caixa bg-elevated com borda de 2px em volta. "Tudo em dia" usa o verde. */
+.frase-resumo { background: var(--bg-elevated); border-radius: var(--raio-cartao); padding: 14px 19px; font-size: 14px; font-weight: 700; color: var(--text-primary); border: 2px solid var(--feedback-error-icon); }
+.frase-resumo--ok { border-color: var(--feedback-success-icon); }
 .caixa-sucesso { background: var(--cor-sucesso-claro); border: 1px solid var(--cor-sucesso); border-radius: var(--raio-cartao); padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--cor-sucesso); }
 .caixa-sucesso strong { color: var(--cor-texto); }
 .caixa-aviso { background: var(--cor-aviso-claro); border-radius: var(--raio-cartao); padding: 0.8rem 1.1rem; font-size: 0.9rem; }
