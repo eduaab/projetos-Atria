@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Atria — tokens de cor do design system (modo escuro)
+   Gerado a partir das coleções Color_V2 (primitivos) e Color_Roles (papéis)
+   do arquivo Figma "Atria - DS". Não edite os valores à mão: mude no Figma
+   e gere de novo.
+
+   Regra: componentes e telas usam SÓ os roles (--bg-*, --text-*, --border-*,
+   --brand-*, --accent-*, --feedback-*). Os primitivos ficam só aqui.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* ---------- Primitivos (Color_V2) ---------- */
+    /* Roxo (marca) */
+    --purple-50: #f6f2fa;
+    --purple-100: #e2d8ef;
+    --purple-200: #d5c5e7;
+    --purple-300: #c1aadc;
+    --purple-400: #b599d5;
+    --purple-500: #a380cb;
+    --purple-600: #9474b9;
+    --purple-700: #745b90;
+    --purple-800: #5a4670;
+    --purple-900: #443655;
+
+    /* Verde (acento) */
+    --green-50: #f7faf0;
+    --green-100: #e7efd0;
+    --green-200: #dbe7ba;
+    --green-300: #cbdb9a;
+    --green-400: #c1d586;
+    --green-500: #b1ca68;
+    --green-600: #a1b85f;
+    --green-700: #7e8f4a;
+    --green-800: #616f39;
+    --green-900: #4a552c;
+
+    /* Cinzas */
+    --grey-1: #ffffff;
+    --grey-2: #fdfdfd;
+    --grey-3: #f6f6f6;
+    --grey-4: #f2f2f2;
+    --grey-5: #dedede;
+    --grey-6: #c8c8c8;
+    --grey-6-5: #b3b3b3;
+    --grey-7: #9c9c9c;
+    --grey-8: #6f6f6f;
+    --grey-9: #5e5e5e;
+    --grey-10: #434343;
+    --grey-11: #3d3d3d;
+    --grey-12: #343434;
+    --grey-13: #222222;
+    --grey-14: #111111;
+
+    /* Feedback — azul */
+    --fb-blue-dark: #0a3a80;
+    --fb-blue-medium: #0f57bf;
+    --fb-blue-default: #1474ff;
+    --fb-blue-light: #83b5ff;
+    --fb-blue-lightest: #89baff;
+    --fb-blue-shine: #c4dcff;
+
+    /* Feedback — vermelho */
+    --fb-red-dark: #8f2c24;
+    --fb-red-medium: #b8392e;
+    --fb-red-default: #db4437;
+    --fb-red-light: #ec9f98;
+    --fb-red-lightest: #f6d0cd;
+
+    /* Feedback — verde */
+    --fb-green-dark: #0a6639;
+    --fb-green-medium: #0d844a;
+    --fb-green-default: #11b163;
+    --fb-green-light: #4dc48a;
+    --fb-green-lightest: #c4ebd8;
+
+    /* Feedback — laranja */
+    --fb-orange-dark: #b88700;
+    --fb-orange-medium: #e0a600;
+    --fb-orange-default: #ffbc00;
+    --fb-orange-light: #ffdf84;
+
+    /* ---------- Roles (Color_Roles, modo Dark) ---------- */
+    /* Fundos e superfícies */
+    --bg-base: var(--grey-13);
+    --bg-surface: var(--grey-12);
+    --bg-surface-hover: var(--grey-11);
+    --bg-elevated: var(--grey-10);
+
+    /* Texto */
+    --text-primary: var(--grey-2);
+    --text-secondary: var(--grey-6);
+    --text-tertiary: var(--grey-6-5);
+    --text-disabled: var(--grey-8);
+    --text-link: var(--fb-blue-light);
+    --text-link-hover: var(--fb-blue-shine);
+    --text-on-brand: var(--grey-13);
+    --text-on-brand-pressed: var(--grey-14);
+    --text-on-accent: var(--grey-13);
+
+    /* Bordas */
+    --border-default: var(--grey-9);
+    --border-strong: var(--grey-7);
+    --border-focus: var(--green-400);
+
+    /* Marca (roxo) */
+    --brand-default: var(--purple-500);
+    --brand-hover: var(--purple-400);
+    --brand-pressed: var(--purple-600);
+    --brand-subtle: var(--purple-800);
+    --brand-subtle-text: var(--purple-100);
+    --brand-disabled: var(--grey-10);
+
+    /* Acento (verde) */
+    --accent-default: var(--green-500);
+    --accent-hover: var(--green-400);
+    --accent-pressed: var(--green-600);
+    --accent-subtle: var(--green-900);
+    --accent-subtle-text: var(--green-200);
+
+    /* Feedback — erro */
+    --feedback-error-default: var(--fb-red-default);
+    --feedback-error-solid: var(--fb-red-medium);
+    --feedback-error-on-solid: var(--grey-1);
+    --feedback-error-container: var(--fb-red-dark);
+    --feedback-error-on-container: var(--fb-red-lightest);
+    --feedback-error-text: var(--fb-red-light);
+    --feedback-error-icon: var(--fb-red-light);
+
+    /* Feedback — sucesso */
+    --feedback-success-default: var(--fb-green-default);
+    --feedback-success-solid: var(--fb-green-medium);
+    --feedback-success-on-solid: var(--grey-1);
+    --feedback-success-container: var(--fb-green-dark);
+    --feedback-success-on-container: var(--fb-green-lightest);
+    --feedback-success-text: var(--fb-green-light);
+    --feedback-success-icon: var(--fb-green-light);
+
+    /* Feedback — atenção */
+    --feedback-warning-default: var(--fb-orange-default);
+    --feedback-warning-solid: var(--fb-orange-medium);
+    --feedback-warning-on-solid: var(--grey-13);
+    --feedback-warning-container: var(--fb-orange-dark);
+    --feedback-warning-on-container: var(--grey-13);
+    --feedback-warning-text: var(--fb-orange-light);
+    --feedback-warning-icon: var(--fb-orange-light);
+
+    /* Feedback — prazo urgente (usa o acento) */
+    --feedback-urgent-solid: var(--green-500);
+    --feedback-urgent-on-solid: var(--grey-13);
+    --feedback-urgent-container: var(--green-900);
+    --feedback-urgent-on-container: var(--green-200);
+    --feedback-urgent-text: var(--green-400);
+    --feedback-urgent-icon: var(--green-400);
+
+    /* Feedback — informação */
+    --feedback-info-default: var(--fb-blue-default);
+    --feedback-info-solid: var(--fb-blue-medium);
+    --feedback-info-on-solid: var(--grey-1);
+    --feedback-info-container: var(--fb-blue-dark);
+    --feedback-info-on-container: var(--fb-blue-shine);
+    --feedback-info-text: var(--fb-blue-light);
+    --feedback-info-icon: var(--fb-blue-light);
+}
