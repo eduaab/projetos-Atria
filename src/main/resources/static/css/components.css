@@ -1,9 +1,15 @@
 /* ---------- Botões ---------- */
+/* Botão padrão = Brand Outline do Figma. O texto usa brand-subtle-text (e não brand-default,
+   como no Figma) para passar no contraste de 4.5:1 sobre bg-surface e bg-elevated.
+   Os estados mudam só as variáveis --botao-*, que as outras variantes não usam. */
 .botao {
+    --botao-borda: var(--brand-default);
+    --botao-fundo: transparent;
+    --botao-texto: var(--brand-subtle-text);
     display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-    border: 1px solid var(--cor-borda-forte);
-    background: var(--cor-superficie);
-    color: var(--cor-texto);
+    border: 1px solid var(--botao-borda);
+    background: var(--botao-fundo);
+    color: var(--botao-texto);
     /* Formato do componente Button do Figma: tamanho Medium (16px) por padrão. */
     padding: 6px 12px;
     border-radius: 8px;
@@ -14,8 +20,9 @@
     transition: background 0.2s, transform 0.1s;
 }
 .botao svg { width: 18px; height: 18px; }
-.botao:hover:not(:disabled) { background: var(--cor-painel-suave); }
-.botao:active:not(:disabled) { transform: translateY(1px); }
+.botao:hover:not(:disabled) { --botao-borda: var(--brand-hover); }
+.botao:active:not(:disabled) { --botao-borda: var(--brand-pressed); transform: translateY(1px); }
+.botao:disabled { --botao-borda: var(--border-default); --botao-fundo: var(--bg-surface); --botao-texto: var(--text-disabled); opacity: 1; }
 /* Primário (Brand Fill): default, hover, pressed e disabled. */
 .botao--primario { background: var(--brand-default); border-color: var(--brand-default); color: var(--text-on-brand); }
 .botao--primario:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
@@ -31,6 +38,8 @@
 .botao--texto { border-color: transparent; background: transparent; padding-inline: 0.4rem; color: var(--text-link); }
 .botao--texto:hover:not(:disabled) { color: var(--text-link-hover); }
 .botao--icone.botao--texto { color: var(--text-secondary); }
+/* Variantes ainda sem estado "disabled" no Figma: continuam só esmaecidas. */
+.botao--sucesso:disabled, .botao--perigo:disabled, .botao--contorno-branco:disabled, .botao--texto:disabled { opacity: 0.6; }
 .botao--pequeno { padding: 6px 8px; font-size: 14px; }
 .botao--largo { width: 100%; border-radius: 12px; padding: 0.95rem; font-size: 1rem; font-weight: 700; }
 .botao--icone { padding: 0.45rem; border-radius: 50%; }
