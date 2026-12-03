@@ -76,12 +76,13 @@
 .rotulo-campo { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; font-size: 0.9rem; }
 
 /* ---------- Cartões de estatística ---------- */
-.cartao-estatistica { background: var(--cor-superficie); border-radius: 18px; padding: 1rem 1.2rem; box-shadow: var(--sombra-suave); display: flex; flex-direction: column; gap: 0.2rem; border-left: 5px solid var(--cor-lilas); }
-.cartao-estatistica strong { font-size: 1.75rem; color: var(--cor-roxo-titulo); }
-.cartao-estatistica span { font-size: 0.85rem; color: var(--cor-texto-secundario); }
-.cartao-estatistica--alerta { border-left-color: var(--cor-terracota); }
-.cartao-estatistica--sucesso { border-left-color: var(--cor-sucesso); }
-.cartao-estatistica--aviso { border-left-color: var(--cor-prazo-amarelo); }
+/* Card de número (provisório no Figma): bg-surface, faixa de 8px à esquerda na cor do estado. */
+.cartao-estatistica { background: var(--bg-surface); border-radius: 18px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; border-left: 8px solid var(--brand-default); }
+.cartao-estatistica strong { font-size: 24px; font-weight: 700; line-height: normal; color: var(--text-primary); }
+.cartao-estatistica span { font-size: 14px; color: var(--text-secondary); }
+.cartao-estatistica--alerta { border-left-color: var(--feedback-error-icon); }
+.cartao-estatistica--sucesso { border-left-color: var(--feedback-success-icon); }
+.cartao-estatistica--aviso { border-left-color: var(--feedback-warning-icon); }
 
 /* ---------- Card em pílula (alerta / solicitação) ---------- */
 .lista-cards { display: flex; flex-direction: column; gap: 0.9rem; }
