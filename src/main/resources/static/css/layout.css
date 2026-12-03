@@ -40,7 +40,7 @@
 
 .cabecalho-pagina { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--espaco-2); flex-wrap: wrap; }
 .cabecalho-pagina p { color: var(--cor-texto-secundario); }
-.sobretitulo { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cor-lilas-escuro) !important; font-weight: 600; }
+.sobretitulo { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-default) !important; font-weight: 700; }
 
 .grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }
 .grade-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-2); }
