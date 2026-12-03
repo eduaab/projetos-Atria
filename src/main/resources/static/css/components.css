@@ -30,8 +30,9 @@
 .botao--primario:disabled { background: var(--brand-disabled); border-color: var(--brand-disabled); color: var(--text-disabled); opacity: 1; }
 .botao--sucesso { background: var(--cor-sucesso); border-color: var(--cor-sucesso); color: var(--cor-texto-invertido); }
 .botao--sucesso:hover:not(:disabled) { background: var(--cor-sucesso-fundo); }
-.botao--perigo { background: var(--cor-terracota); border-color: var(--cor-terracota); color: var(--cor-texto-invertido); }
-.botao--perigo:hover:not(:disabled) { background: var(--cor-terracota-escuro); }
+/* Perigo (Danger, provisório no Figma): ação destrutiva. Hover escurece para o container de erro. */
+.botao--perigo { background: var(--feedback-error-solid); border-color: var(--feedback-error-solid); color: var(--feedback-error-on-solid); }
+.botao--perigo:hover:not(:disabled) { background: var(--feedback-error-container); border-color: var(--feedback-error-container); }
 .botao--contorno-branco { background: transparent; border-color: var(--cor-texto-invertido); color: var(--cor-texto-invertido); }
 .botao--contorno-branco:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
 /* Botão com cara de link (ex.: nome do titular na tabela). O X de fechar o modal fica neutro. */
@@ -41,7 +42,9 @@
 /* Variantes ainda sem estado "disabled" no Figma: continuam só esmaecidas. */
 .botao--sucesso:disabled, .botao--perigo:disabled, .botao--contorno-branco:disabled, .botao--texto:disabled { opacity: 0.6; }
 .botao--pequeno { padding: 6px 8px; font-size: 14px; }
-.botao--largo { width: 100%; border-radius: 12px; padding: 0.95rem; font-size: 1rem; font-weight: 700; }
+/* Largo = tamanho Large do Figma, ocupando a largura toda. */
+.botao--largo { width: 100%; padding: 6px 16px; font-size: 20px; }
+.botao--largo svg { width: 26px; height: 26px; }
 .botao--icone { padding: 0.45rem; border-radius: 50%; }
 
 .link-voltar { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text-link); font-weight: 600; text-decoration: none; width: fit-content; }
