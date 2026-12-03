@@ -47,7 +47,8 @@
 .grade-detalhe { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--espaco-3); }
 .grade-estatisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--espaco-2); }
 
-.painel { background: var(--cor-painel); border-radius: var(--raio-painel); padding: 1.6rem 1.8rem; box-shadow: var(--sombra-suave); display: flex; flex-direction: column; gap: var(--espaco-2); min-width: 0; }
+/* Painel: profundidade por tom (bg-surface) e borda sutil, sem sombra. */
+.painel { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--raio-painel); padding: 26px 29px; display: flex; flex-direction: column; gap: var(--espaco-2); min-width: 0; }
 .painel__cabecalho { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-2); flex-wrap: wrap; }
 .painel__subtitulo { color: var(--cor-texto-secundario); font-size: 0.9rem; margin-top: -0.6rem; }
 
