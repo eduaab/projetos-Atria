@@ -87,7 +87,8 @@ h1 { font-size: 1.6rem; font-weight: 700; }
 h2 { font-size: 1.15rem; font-weight: 700; }
 h3 { font-size: 1rem; font-weight: 700; }
 
-a { color: var(--cor-lilas-escuro); }
+a { color: var(--text-link); }
+a:not([class]):hover { color: var(--text-link-hover); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.6; }

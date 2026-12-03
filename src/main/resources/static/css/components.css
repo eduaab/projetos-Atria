@@ -23,12 +23,16 @@
 .botao--perigo:hover:not(:disabled) { background: var(--cor-terracota-escuro); }
 .botao--contorno-branco { background: transparent; border-color: var(--cor-texto-invertido); color: var(--cor-texto-invertido); }
 .botao--contorno-branco:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
-.botao--texto { border-color: transparent; background: transparent; padding-inline: 0.4rem; color: var(--cor-lilas-escuro); }
+/* Botão com cara de link (ex.: nome do titular na tabela). O X de fechar o modal fica neutro. */
+.botao--texto { border-color: transparent; background: transparent; padding-inline: 0.4rem; color: var(--text-link); }
+.botao--texto:hover:not(:disabled) { color: var(--text-link-hover); }
+.botao--icone.botao--texto { color: var(--text-secondary); }
 .botao--pequeno { padding: 0.3rem 0.8rem; font-size: 0.82rem; }
 .botao--largo { width: 100%; border-radius: 12px; padding: 0.95rem; font-size: 1rem; font-weight: 700; }
 .botao--icone { padding: 0.45rem; border-radius: 50%; }
 
-.link-voltar { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--cor-lilas-escuro); font-weight: 600; text-decoration: none; width: fit-content; }
+.link-voltar { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--text-link); font-weight: 600; text-decoration: none; width: fit-content; }
+.link-voltar:hover { color: var(--text-link-hover); }
 .link-voltar svg { width: 18px; height: 18px; }
 
 /* ---------- Formulários ---------- */
