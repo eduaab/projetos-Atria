@@ -4,10 +4,11 @@
     border: 1px solid var(--cor-borda-forte);
     background: var(--cor-superficie);
     color: var(--cor-texto);
-    padding: 0.5rem 1.1rem;
-    border-radius: var(--raio-pilula);
-    font-weight: 600;
-    font-size: 0.9rem;
+    /* Formato do componente Button do Figma: tamanho Medium (16px) por padrão. */
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 400;
+    font-size: 16px;
     text-decoration: none;
     white-space: nowrap;
     transition: background 0.2s, transform 0.1s;
@@ -15,8 +16,11 @@
 .botao svg { width: 18px; height: 18px; }
 .botao:hover:not(:disabled) { background: var(--cor-painel-suave); }
 .botao:active:not(:disabled) { transform: translateY(1px); }
-.botao--primario { background: var(--cor-lilas-escuro); border-color: var(--cor-lilas-escuro); color: var(--cor-texto-invertido); }
-.botao--primario:hover:not(:disabled) { background: var(--cor-roxo-banner); }
+/* Primário (Brand Fill): default, hover, pressed e disabled. */
+.botao--primario { background: var(--brand-default); border-color: var(--brand-default); color: var(--text-on-brand); }
+.botao--primario:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
+.botao--primario:active:not(:disabled) { background: var(--brand-pressed); border-color: var(--brand-pressed); color: var(--text-on-brand-pressed); }
+.botao--primario:disabled { background: var(--brand-disabled); border-color: var(--brand-disabled); color: var(--text-disabled); opacity: 1; }
 .botao--sucesso { background: var(--cor-sucesso); border-color: var(--cor-sucesso); color: var(--cor-texto-invertido); }
 .botao--sucesso:hover:not(:disabled) { background: var(--cor-sucesso-fundo); }
 .botao--perigo { background: var(--cor-terracota); border-color: var(--cor-terracota); color: var(--cor-texto-invertido); }
@@ -27,7 +31,7 @@
 .botao--texto { border-color: transparent; background: transparent; padding-inline: 0.4rem; color: var(--text-link); }
 .botao--texto:hover:not(:disabled) { color: var(--text-link-hover); }
 .botao--icone.botao--texto { color: var(--text-secondary); }
-.botao--pequeno { padding: 0.3rem 0.8rem; font-size: 0.82rem; }
+.botao--pequeno { padding: 6px 8px; font-size: 14px; }
 .botao--largo { width: 100%; border-radius: 12px; padding: 0.95rem; font-size: 1rem; font-weight: 700; }
 .botao--icone { padding: 0.45rem; border-radius: 50%; }
 
