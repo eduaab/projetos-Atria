@@ -15,9 +15,9 @@ export const plural = (quantidade, singular, pluralTexto) => `${quantidade} ${qu
 
 export function textoPrazo(dias) {
     if (dias === null || dias === undefined) return '';
-    if (dias < 0) return `Vencido há ${plural(-dias, 'dia', 'dias')}`;
+    if (dias < 0) return `Venceu há ${plural(-dias, 'dia', 'dias')}`;
     if (dias === 0) return 'Vence hoje';
-    return `Prazo: ${plural(dias, 'dia', 'dias')}`;
+    return `Vence em ${plural(dias, 'dia', 'dias')}`;
 }
 
 export function tempoRelativo(iso) {

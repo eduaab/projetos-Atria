@@ -31,11 +31,13 @@ export function cardSolicitacao(solicitacao) {
 /** Card de alerta com cor por prioridade, plataforma, data/hora e clientes afetados. */
 export function cardAlerta(alerta) {
     const resolvido = alerta.status === 'RESOLVIDO';
-    const local = alerta.plataformaNome || alerta.origemDescricao;
+    // Quem e onde: cliente (ou ex-funcionário, nos alertas de acesso) · plataforma (ou canal da solicitação LGPD).
+    const pessoa = alerta.titularNome || alerta.responsavelNome;
+    const local = alerta.plataformaNome || alerta.canalDescricao || alerta.origemDescricao;
     return pilula({
         classe: resolvido ? 'card-pilula--resolvido' : CLASSE_PRIORIDADE[alerta.prioridade],
         titulo: alerta.titulo,
-        subtitulo: alerta.titularNome ? `${alerta.titularNome} · ${local}` : local,
+        subtitulo: pessoa ? `${pessoa} · ${local}` : local,
         rotulo: `${alerta.statusDescricao} · ${dataHora(alerta.criadoEm)} · ${plural(alerta.clientesAfetados, 'cliente afetado', 'clientes afetados')}`,
         // Prioridade sempre visível; nos prazos LGPD, o prazo vem junto (o card "Alertas de prioridade alta" conta os dois tipos).
         destaque: [`Prioridade ${alerta.prioridade === 'MEDIA' ? 'média' : alerta.prioridade.toLowerCase()}`,
