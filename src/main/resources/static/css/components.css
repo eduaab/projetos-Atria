@@ -242,19 +242,36 @@
 .legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
 /* ---------- Calendário ---------- */
+/* Componente "Calendário de prazos" do Figma. */
 .calendario__cabecalho { display: flex; justify-content: space-between; align-items: center; }
-.calendario__titulo { font-weight: 700; text-transform: capitalize; color: var(--cor-roxo-titulo); }
-.calendario__grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 0.85rem; }
-.calendario__semana { font-size: 0.72rem; font-weight: 700; color: var(--cor-texto-suave); }
-.calendario__dia { aspect-ratio: 1; border: none; background: transparent; border-radius: 50%; display: grid; place-items: center; position: relative; font-weight: 500; }
-.calendario__dia:hover { background: var(--cor-superficie); }
-.calendario__dia--hoje { outline: 2px solid var(--cor-lilas-escuro); }
-.calendario__dia--prazo { color: var(--cor-texto-invertido); font-weight: 700; }
-.calendario__dia--verde { background: var(--cor-prazo-verde); }
-.calendario__dia--amarelo { background: var(--cor-prazo-amarelo); }
-.calendario__dia--laranja { background: var(--cor-prazo-laranja); }
-.calendario__dia--vermelho { background: var(--cor-prazo-vermelho); }
-.calendario__dia--selecionado { box-shadow: 0 0 0 3px var(--cor-texto); }
+/* Só a primeira letra em maiúscula ("Dezembro de 2026", não "Dezembro De 2026"). */
+.calendario__titulo { display: inline-block; font-size: 18px; font-weight: 700; line-height: normal; color: var(--text-primary); }
+.calendario__titulo::first-letter { text-transform: uppercase; }
+.calendario__cabecalho .linha-acoes { gap: 8px; }
+/* Setas: Icon_button com contorno border-strong. */
+.calendario__cabecalho .botao--icone {
+    width: 34px; height: 34px; padding: 0;
+    border-color: var(--border-strong); background: transparent; color: var(--text-primary);
+}
+.calendario__cabecalho .botao--icone svg { width: 24px; height: 24px; }
+.calendario__cabecalho .botao--icone:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-surface-hover); }
+.calendario__grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; justify-items: center; text-align: center; font-size: 14px; line-height: normal; }
+.calendario__semana { padding: 4px 0; font-size: 14px; font-weight: 700; color: var(--text-tertiary); }
+/* Dia: círculo de 40px. Com prazo, usa o par solid/on-solid da faixa de prazo. */
+.calendario__dia {
+    width: 100%; max-width: 40px; aspect-ratio: 1; border: none; border-radius: 50%;
+    display: grid; place-items: center; position: relative;
+    background: transparent; color: var(--text-primary); font-weight: 400;
+}
+.calendario__dia:not(.calendario__dia--prazo):hover { background: var(--bg-elevated); }
+.calendario__dia--hoje { box-shadow: inset 0 0 0 2px var(--brand-default); }
+.calendario__dia--prazo { font-weight: 700; }
+.calendario__dia--verde { background: var(--feedback-success-solid); color: var(--feedback-success-on-solid); }
+.calendario__dia--amarelo { background: var(--feedback-warning-solid); color: var(--feedback-warning-on-solid); }
+.calendario__dia--laranja { background: var(--feedback-urgent-solid); color: var(--feedback-urgent-on-solid); }
+.calendario__dia--vermelho { background: var(--feedback-error-solid); color: var(--feedback-error-on-solid); }
+/* Selecionado: anel interno de 2px na cor do número do dia. */
+.calendario__dia--selecionado { box-shadow: inset 0 0 0 2px currentColor; }
 
 /* ---------- Relatórios ---------- */
 /* Componente "Linha de relatório" do Figma: item sobre o painel, um tom acima (bg-elevated). */
