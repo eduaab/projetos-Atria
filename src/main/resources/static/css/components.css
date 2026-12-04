@@ -493,8 +493,11 @@
 .barra-h2 strong { text-align: right; }
 .barra-h2__nota { grid-column: 2 / 4; color: var(--cor-texto-suave); font-size: 0.75rem; margin-top: -0.3rem; }
 .barra-h__valor--destaque { background: var(--cor-grafico-1); }
-.chip-filtro { border: 2px solid var(--cor-lilas); background: var(--cor-superficie); color: var(--cor-roxo-titulo); border-radius: var(--raio-pilula); padding: 0.3rem 0.9rem; font-weight: 600; font-size: 0.85rem; }
-.chip-filtro.ativo { background: var(--cor-lilas-escuro); border-color: var(--cor-lilas-escuro); color: var(--cor-texto-invertido); }
+/* Chip de filtro (Painel): o Figma não tem; segue o Chip (pílula) com contorno border-strong.
+   Ativo: par brand-subtle / brand-subtle-text e borda brand-default (o estado também vem do aria-pressed). */
+.chip-filtro { border: 1px solid var(--border-strong); background: transparent; color: var(--text-secondary); border-radius: 999px; padding: 6px 12px; font-weight: 400; font-size: 14px; line-height: normal; }
+.chip-filtro:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
+.chip-filtro.ativo { background: var(--brand-subtle); border-color: var(--brand-default); color: var(--brand-subtle-text); font-weight: 700; }
 .linha-icone { display: inline-flex; align-items: center; gap: 0.45rem; }
 .linha-icone svg { width: 18px; height: 18px; color: var(--cor-lilas-escuro); }
 .coluna-pend { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
