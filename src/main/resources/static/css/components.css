@@ -257,7 +257,9 @@
 .calendario__dia--selecionado { box-shadow: 0 0 0 3px var(--cor-texto); }
 
 /* ---------- Relatórios ---------- */
-.linha-relatorio { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: rgba(255, 255, 255, 0.6); border-radius: 12px; padding: 0.7rem 1.2rem; font-weight: 600; }
+/* Componente "Linha de relatório" do Figma: item sobre o painel, um tom acima (bg-elevated). */
+.linha-relatorio { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--bg-elevated); border-radius: 12px; padding: 11px 12px 11px 19px; font-size: 14px; font-weight: 700; line-height: normal; color: var(--text-primary); }
+.linha-relatorio + .link-voltar { font-size: 14px; font-weight: 700; }
 .cartao-relatorio { background: var(--cor-superficie); border-radius: 18px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; box-shadow: var(--sombra-suave); }
 .cartao-relatorio p { font-size: 0.88rem; color: var(--cor-texto-secundario); flex: 1; }
 .indice { display: flex; align-items: center; gap: 1.2rem; background: var(--cor-superficie); border-radius: 18px; padding: 1.2rem 1.4rem; }
