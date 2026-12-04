@@ -259,10 +259,29 @@
 .banner-perfil__dados strong:last-child { grid-column: 3; grid-row: 1 / span 2; font-size: 20px; font-weight: 700; }
 
 /* ---------- Histórico ---------- */
-.cartao-interacao { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-cartao); padding: 0.7rem 1.1rem; display: flex; justify-content: space-between; gap: 1rem; }
-.cartao-interacao span { font-size: 0.85rem; color: var(--cor-texto-secundario); }
-.cartao-interacao--destaque { background: var(--cor-terracota); border-color: var(--cor-terracota); color: var(--cor-texto-invertido); }
-.cartao-interacao--destaque span { color: var(--cor-texto-invertido); opacity: 0.9; }
+/* Componente "Linha de interação" do Figma: item bg-elevated, título 14 Bold, detalhes e data em text-secondary. */
+.cartao-interacao {
+    background: var(--bg-elevated); border: 0; border-radius: 12px; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    font-size: 14px; line-height: normal; color: var(--text-primary);
+}
+.cartao-interacao strong { font-weight: 700; }
+.cartao-interacao span { font-size: 14px; color: var(--text-secondary); }
+.cartao-interacao > span { white-space: nowrap; }
+/* Destaque (ex.: solicitação de remoção): Alert Warning do Figma, par warning container/on-container
+   com ícone de atenção, para não depender só da cor. */
+.cartao-interacao--destaque {
+    background: var(--feedback-warning-container); color: var(--feedback-warning-on-container);
+    border-radius: 8px; padding: 8px 16px; gap: 13px; align-items: center;
+}
+.cartao-interacao--destaque::before {
+    content: ''; width: 24px; height: 24px; flex-shrink: 0; background: currentColor;
+    -webkit-mask: url('/img/icone-atencao.svg') center / 24px 24px no-repeat;
+    mask: url('/img/icone-atencao.svg') center / 24px 24px no-repeat;
+}
+.cartao-interacao--destaque > div { flex: 1; min-width: 0; }
+.cartao-interacao--destaque strong { font-size: 18px; }
+.cartao-interacao--destaque span { font-size: 16px; color: var(--feedback-warning-on-container); }
 .rolagem { max-height: 420px; overflow-y: auto; padding-right: 0.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
 
 /* ---------- Cards de status (ANPD / marketplace) ---------- */
