@@ -233,12 +233,16 @@
 .cartao-status .botao { margin-bottom: auto; }
 
 /* ---------- Tabela ---------- */
-.tabela-rolagem { overflow-x: auto; border-radius: var(--raio-cartao); }
-.tabela { width: 100%; border-collapse: collapse; background: var(--cor-superficie); font-size: 0.88rem; }
-.tabela th, .tabela td { padding: 0.65rem 0.8rem; text-align: left; border-bottom: 1px solid var(--cor-painel-suave); vertical-align: middle; }
-.tabela th { background: var(--cor-painel-suave); font-weight: 700; color: var(--cor-texto-secundario); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+/* Componente "Tabela" do Figma: contorno border-default, cabeçalho bg-elevated, linhas sobre o painel. */
+.tabela-rolagem { overflow-x: auto; border: 1px solid var(--border-default); border-radius: 12px; }
+.tabela { width: 100%; border-collapse: collapse; background: transparent; font-size: 14px; line-height: normal; color: var(--text-primary); }
+.tabela th, .tabela td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-default); vertical-align: middle; }
+.tabela th { background: var(--bg-elevated); font-weight: 700; color: var(--text-secondary); font-size: 14px; white-space: nowrap; }
+.tabela td { font-weight: 400; }
+.tabela tbody tr:hover { background: var(--bg-surface-hover); }
 .tabela tr:last-child td { border-bottom: none; }
-.tabela .codigo { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
+.tabela .codigo { font-family: ui-monospace, Consolas, monospace; font-size: 14px; white-space: nowrap; }
+.tabela .botao--texto { font-size: 14px; padding-inline: 0; text-align: left; }
 
 /* ---------- Barras simples (gráficos) ---------- */
 .barras-horizontais { display: flex; flex-direction: column; gap: 0.55rem; }
