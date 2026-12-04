@@ -1,0 +1,9 @@
+target
+.git
+.idea
+.vscode
+analise
+docs
+CLAUDE.md
+PROMPT_ATRIA.md
+*.iml

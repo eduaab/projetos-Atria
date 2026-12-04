@@ -98,6 +98,8 @@ Todos os testes passam (`mvn test`: 119 testes, 0 falhas).
 
 ## Hospedagem (teste remoto)
 
+Passo a passo completo em [hospedagem.md](hospedagem.md) (`Dockerfile` já incluído na branch).
+
 - O app é um servidor Java (Spring Boot) com os dados na memória. **Fechar e abrir a página não reinicia nada:**
   os dados ficam no servidor, não no navegador.
 - A Vercel não tem Java entre as linguagens oficiais. Mesmo rodando por contêiner, as funções podem desligar
