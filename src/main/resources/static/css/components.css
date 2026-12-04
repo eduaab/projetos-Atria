@@ -54,17 +54,22 @@
 .link-voltar svg { width: 18px; height: 18px; }
 
 /* ---------- Formulários ---------- */
+/* Componente "Search" do Figma: contorno fino, cantos de 16px e lupa à direita.
+   Borda em border-strong (border-default do Figma não chega a 3:1 sobre o painel). */
 .campo-busca {
     flex: 1; min-width: 220px;
-    display: flex; align-items: center; gap: 0.5rem;
-    background: var(--cor-superficie);
-    border: 2px solid var(--cor-lilas);
-    border-radius: var(--raio-pilula);
-    padding: 0 1.1rem;
+    display: flex; align-items: center; gap: 8px;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 0 16px;
+    color: var(--text-primary);
 }
-.campo-busca svg { width: 20px; height: 20px; color: var(--cor-lilas-escuro); flex-shrink: 0; }
-.campo-busca input { border: none; outline: none; padding: 0.7rem 0; width: 100%; background: transparent; font-size: 1rem; }
-.campo-busca:focus-within { border-color: var(--cor-lilas-escuro); }
+.campo-busca svg { order: 1; width: 24px; height: 24px; color: var(--text-secondary); flex-shrink: 0; }
+.campo-busca input { border: none; outline: none; padding: 8px 0; width: 100%; background: transparent; font-size: 16px; line-height: normal; color: var(--text-primary); }
+.campo-busca input::placeholder { color: var(--text-tertiary); opacity: 1; }
+/* Foco de teclado: border-focus com 2px (1px da borda + 1px de anel). */
+.campo-busca:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 1px var(--border-focus); }
 
 .seletor {
     border: 2px solid var(--cor-lilas);
