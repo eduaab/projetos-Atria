@@ -33,8 +33,10 @@
 /* Perigo (Danger, provisório no Figma): ação destrutiva. Hover escurece para o container de erro. */
 .botao--perigo { background: var(--feedback-error-solid); border-color: var(--feedback-error-solid); color: var(--feedback-error-on-solid); }
 .botao--perigo:hover:not(:disabled) { background: var(--feedback-error-container); border-color: var(--feedback-error-container); }
-.botao--contorno-branco { background: transparent; border-color: var(--cor-texto-invertido); color: var(--cor-texto-invertido); }
-.botao--contorno-branco:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+/* Contorno na cor do texto do card onde está (--pilula-texto); fora dos cards, text-primary.
+   Hover: inverte o par do card (fundo vira texto e texto vira fundo), mantendo o contraste. */
+.botao--contorno-branco { background: transparent; border-color: var(--pilula-texto, var(--text-primary)); color: var(--pilula-texto, var(--text-primary)); }
+.botao--contorno-branco:hover:not(:disabled) { background: var(--pilula-texto, var(--bg-surface-hover)); color: var(--pilula-fundo, var(--text-primary)); }
 /* Botão com cara de link (ex.: nome do titular na tabela). O X de fechar o modal fica neutro. */
 .botao--texto { border-color: transparent; background: transparent; padding-inline: 0.4rem; color: var(--text-link); }
 .botao--texto:hover:not(:disabled) { color: var(--text-link-hover); }
@@ -86,36 +88,64 @@
 
 /* ---------- Card em pílula (alerta / solicitação) ---------- */
 .lista-cards { display: flex; flex-direction: column; gap: 0.9rem; }
+/* Componente "Card de alerta" do Figma: alta (padrão), média, baixa e resolvido.
+   Cada variante define o par fundo/texto; divisor, botão e "!" seguem esse par. */
 .card-pilula {
+    --pilula-fundo: var(--feedback-error-solid);
+    --pilula-texto: var(--feedback-error-on-solid);
+    --pilula-icone: var(--feedback-error-icon);
     position: relative;
-    display: flex; align-items: center; gap: 1rem;
-    margin-left: 18px;
-    padding: 0.75rem 1.4rem 0.75rem 2rem;
+    display: flex; align-items: center; gap: 16px;
+    margin-left: 16px;
+    padding: 12px 22px 12px 32px;
     border-radius: var(--raio-pilula);
-    background: var(--cor-terracota);
-    color: var(--cor-texto-invertido);
-    box-shadow: var(--sombra-suave);
+    background: var(--pilula-fundo);
+    color: var(--pilula-texto);
 }
-.card-pilula--media { background: var(--cor-prioridade-media); }
-.card-pilula--baixa { background: var(--cor-prioridade-baixa); }
-.card-pilula--resolvido { background: var(--cor-texto-suave); }
+.card-pilula--media {
+    --pilula-fundo: var(--feedback-warning-solid);
+    --pilula-texto: var(--feedback-warning-on-solid);
+    --pilula-icone: var(--feedback-warning-icon);
+}
+.card-pilula--baixa {
+    --pilula-fundo: var(--brand-subtle);
+    --pilula-texto: var(--brand-subtle-text);
+    --pilula-icone: var(--brand-default);
+}
+/* Resolvido não existe no Figma: elevado neutro, sem cor de feedback. */
+.card-pilula--resolvido {
+    --pilula-fundo: var(--bg-elevated);
+    --pilula-texto: var(--text-secondary);
+    --pilula-icone: var(--text-tertiary);
+}
 .card-pilula__exclamacao {
-    position: absolute; left: -18px; top: 50%; transform: translateY(-50%);
+    position: absolute; left: -16px; top: 50%; transform: translateY(-50%);
     width: 32px; height: 32px; border-radius: 50%;
-    background: var(--cor-superficie); color: var(--cor-terracota);
+    background: var(--bg-base); color: var(--pilula-icone);
     border: 3px solid currentColor;
-    display: grid; place-items: center; font-weight: 800;
+    display: grid; place-items: center; font-size: 14px; font-weight: 800;
 }
-.card-pilula--media .card-pilula__exclamacao { color: var(--cor-prioridade-media); }
-.card-pilula--baixa .card-pilula__exclamacao { color: var(--cor-prioridade-baixa); }
-.card-pilula--resolvido .card-pilula__exclamacao { color: var(--cor-texto-suave); }
-.card-pilula__pessoa { display: flex; flex-direction: column; min-width: 0; flex: 1.2; }
-.card-pilula__pessoa strong, .card-pilula__pessoa span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.card-pilula__pessoa span { font-size: 0.85rem; opacity: 0.9; }
-.card-pilula__divisor { width: 2px; align-self: stretch; background: rgba(255, 255, 255, 0.35); }
-.card-pilula__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.card-pilula__meta span { font-size: 0.8rem; opacity: 0.9; }
-.card-pilula__meta strong { font-size: 0.95rem; }
+.card-pilula .avatar {
+    position: relative; overflow: hidden;
+    width: 40px; height: 40px; border: 0;
+    background: var(--brand-default);
+}
+.card-pilula .avatar::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--brand-subtle);
+    -webkit-mask: url('/img/avatar-pessoa.svg') center / 40px 40px no-repeat;
+    mask: url('/img/avatar-pessoa.svg') center / 40px 40px no-repeat;
+}
+.card-pilula__pessoa, .card-pilula__meta { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; line-height: normal; }
+.card-pilula__pessoa strong, .card-pilula__pessoa span,
+.card-pilula__meta strong, .card-pilula__meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-pilula__pessoa strong { font-size: 14px; font-weight: 700; }
+.card-pilula__pessoa span { font-size: 14px; font-weight: 400; }
+.card-pilula__divisor { width: 2px; height: 36px; flex-shrink: 0; background: var(--pilula-texto); }
+.card-pilula__meta span { font-size: 12px; font-weight: 400; }
+.card-pilula__meta strong { font-size: 14px; font-weight: 700; }
+/* Botão "Visualizar" (button_small, contorno na cor do texto do card). */
+.card-pilula .botao--contorno-branco { padding: 6px 8px; font-size: 14px; }
 
 .avatar { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.7); }
 .avatar--escuro { border-color: var(--cor-borda-forte); }
