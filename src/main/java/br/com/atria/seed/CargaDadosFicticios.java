@@ -51,6 +51,7 @@ import br.com.atria.service.regra.NormalizadorTexto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -67,8 +68,10 @@ import java.util.Set;
 /**
  * Popula os repositórios em memória com a loja fictícia "Flor de Lis Moda". Todas as datas são
  * relativas ao {@link Clock}, então os prazos e alertas fazem sentido em qualquer dia da apresentação.
+ * No modo roteiro (perfil {@code roteiro}) quem carrega os dados é {@link CargaRoteiroTeste}.
  */
 @Component
+@Profile("!" + CargaRoteiroTeste.PERFIL)
 public class CargaDadosFicticios implements CommandLineRunner {
     private static final Logger LOG = LoggerFactory.getLogger(CargaDadosFicticios.class);
     private static final List<String> CONECTADAS_NO_INICIO = List.of("whatsapp", "instagram", "nuvemshop", "mercado-livre");
