@@ -230,7 +230,9 @@
 .badge--vermelho { background: var(--feedback-error-container); color: var(--feedback-error-on-container); }
 /* Na linha de cliente o Figma usa o badge menor (12 Regular). */
 .linha-branca--pilula .badge { font-size: 12px; font-weight: 400; }
-.chip { display: inline-block; background: var(--cor-lilas-claro); color: var(--cor-roxo-titulo); border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; font-weight: 600; margin: 0.1rem 0.15rem 0 0; }
+/* Componente "Chip" do Figma (tipos de dado): par brand-subtle / brand-subtle-text, 12 Regular. */
+.chip { display: inline-block; background: var(--brand-subtle); color: var(--brand-subtle-text); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 400; line-height: normal; }
+.linha-branca__textos > div:has(> .chip) { display: flex; flex-wrap: wrap; gap: 4px; }
 
 /* ---------- Banner do perfil ---------- */
 /* Componente "Banner do perfil" do Figma: painel bg-surface com borda, avatar com iniciais e 3 colunas
