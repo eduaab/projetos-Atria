@@ -158,12 +158,14 @@
 
 /* ---------- Linhas brancas (clientes, plataformas) ---------- */
 .lista-linhas { display: flex; flex-direction: column; gap: 0.7rem; }
+/* Componente "Linha de plataforma" do Figma: item bg-elevated sobre o painel, sem borda. */
 .linha-branca {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    background: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio-cartao);
-    padding: 0.8rem 1.4rem;
+    background: var(--bg-elevated);
+    border: 0;
+    border-radius: 14px;
+    padding: 13px 14px 13px 18px;
+    color: var(--text-primary);
 }
 /* Componente "Linha de cliente" do Figma: pílula bg-elevated sobre o painel, sem borda. */
 .linha-branca--pilula { border: 0; border-radius: var(--raio-pilula); background: var(--bg-elevated); padding: 13px 22px; }
@@ -179,13 +181,23 @@
     background: var(--brand-default); color: var(--text-on-brand);
     font-size: 16px; font-weight: 600; letter-spacing: -0.02em; line-height: 1;
 }
-.linha-branca--conectada { border: 2px solid var(--cor-sucesso); }
-.linha-branca__principal { display: flex; align-items: center; gap: 1rem; min-width: 0; }
-.linha-branca__textos { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-.linha-branca__textos span { font-size: 0.85rem; color: var(--cor-texto-secundario); overflow-wrap: anywhere; }
-.linha-branca__lado { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
+/* Conectada (Hub de Conexões): contorno de sucesso; o badge "Conectada" diz o estado em texto. */
+.linha-branca--conectada { border: 2px solid var(--feedback-success-icon); }
+.linha-branca__principal { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.linha-branca__textos { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: normal; }
+.linha-branca__textos strong { font-weight: 700; color: var(--text-primary); }
+.linha-branca__textos > span { font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.linha-branca__lado { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+/* Botão de ícone da linha (abrir integração): quadrado de 28px com contorno border-strong. */
+.linha-branca .botao--icone {
+    width: 28px; height: 28px; padding: 0; border-radius: 3px;
+    border-color: var(--border-strong); background: transparent; color: var(--text-primary);
+}
+.linha-branca .botao--icone svg { width: 20px; height: 20px; }
+.linha-branca .botao--icone:hover:not(:disabled) { border-color: var(--border-strong); background: var(--bg-surface-hover); }
 
-.icone-plataforma { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--cor-lilas-claro); color: var(--cor-roxo-titulo); flex-shrink: 0; }
+/* Ícone da plataforma: par brand-subtle / brand-subtle-text. */
+.icone-plataforma { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-subtle); color: var(--brand-subtle-text); flex-shrink: 0; }
 .icone-plataforma svg { width: 22px; height: 22px; }
 .status-remocao { font-size: 0.85rem; font-weight: 600; color: var(--cor-texto-suave); display: inline-flex; align-items: center; gap: 0.3rem; }
 .status-remocao svg { width: 18px; height: 18px; }
