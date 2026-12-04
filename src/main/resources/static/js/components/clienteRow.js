@@ -2,7 +2,7 @@ import { html } from '../core/dom.js';
 import { plural } from '../core/format.js';
 
 /** Iniciais do avatar (componente Avatar "Letter" do Figma): primeira letra do primeiro e do último nome. */
-function iniciais(nome = '') {
+export function iniciais(nome = '') {
     const partes = nome.trim().split(/\s+/).filter(Boolean);
     if (!partes.length) return '';
     const primeira = partes[0][0];

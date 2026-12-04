@@ -7,7 +7,7 @@ import {
 } from '../services/titularService.js';
 import { alterarStatusSolicitacao, listarSolicitacoes, registrarSolicitacao } from '../services/solicitacaoService.js';
 import { baixarComprovante } from '../services/relatorioService.js';
-import { linhaCliente } from '../components/clienteRow.js';
+import { iniciais, linhaCliente } from '../components/clienteRow.js';
 import { estadoVazio } from '../components/emptyState.js';
 import { icone } from '../components/icons.js';
 import { comEstados } from '../components/loading.js';
@@ -144,7 +144,7 @@ function montarPerfil(el, id) {
 function desenharPerfil(el, t) {
     render($('#perfil', el), html`
         <section class="banner-perfil">
-            <span class="avatar avatar--grande" aria-hidden="true"></span>
+            <span class="avatar avatar--grande" aria-hidden="true">${iniciais(t.nome)}</span>
             <div class="banner-perfil__dados">
                 <strong>${t.nome}</strong>
                 <span>Telefone: ${t.telefone || '—'}</span>

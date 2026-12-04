@@ -221,9 +221,28 @@
 .chip { display: inline-block; background: var(--cor-lilas-claro); color: var(--cor-roxo-titulo); border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; font-weight: 600; margin: 0.1rem 0.15rem 0 0; }
 
 /* ---------- Banner do perfil ---------- */
-.banner-perfil { background: var(--cor-roxo-banner); color: var(--cor-texto-invertido); border-radius: var(--raio-painel); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 2rem; box-shadow: var(--sombra-suave); }
-.banner-perfil__dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem 2rem; flex: 1; }
-.banner-perfil__dados strong { font-size: 1.15rem; }
+/* Componente "Banner do perfil" do Figma: painel bg-surface com borda, avatar com iniciais e 3 colunas
+   (nome, telefone, e-mail | CPF, CEP | gastos totais). */
+.banner-perfil {
+    background: var(--bg-surface); color: var(--text-primary);
+    border: 1px solid var(--border-default); border-radius: var(--raio-painel);
+    padding: 24px 32px; display: flex; align-items: center; gap: 32px;
+}
+.banner-perfil .avatar--grande {
+    width: 48px; height: 48px; border: 0;
+    display: grid; place-items: center;
+    background: var(--brand-default); color: var(--text-on-brand);
+    font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1;
+}
+.banner-perfil__dados {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column; gap: 6px 32px; flex: 1; min-width: 0;
+    font-size: 16px; line-height: normal;
+}
+.banner-perfil__dados > * { overflow-wrap: anywhere; }
+.banner-perfil__dados strong:first-child { font-size: 18px; font-weight: 700; }
+/* Gastos totais: terceira coluna, em destaque (20 Bold). */
+.banner-perfil__dados strong:last-child { grid-column: 3; grid-row: 1 / span 2; font-size: 20px; font-weight: 700; }
 
 /* ---------- Histórico ---------- */
 .cartao-interacao { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-cartao); padding: 0.7rem 1.1rem; display: flex; justify-content: space-between; gap: 1rem; }
@@ -390,6 +409,8 @@
     .card-pilula { flex-wrap: wrap; border-radius: 26px; }
     .card-pilula__divisor { display: none; }
     .banner-perfil { flex-direction: column; align-items: flex-start; padding: 1.3rem; }
+    .banner-perfil__dados { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+    .banner-perfil__dados strong:last-child { grid-column: auto; grid-row: auto; }
     .linha-branca { flex-wrap: wrap; }
     .barra-h { grid-template-columns: 80px 1fr 36px; }
 }
