@@ -392,9 +392,12 @@
 /* Frase-resumo (provisório no Figma): caixa bg-elevated com borda de 2px em volta. "Tudo em dia" usa o verde. */
 .frase-resumo { background: var(--bg-elevated); border-radius: var(--raio-cartao); padding: 14px 19px; font-size: 14px; font-weight: 700; color: var(--text-primary); border: 2px solid var(--feedback-error-icon); }
 .frase-resumo--ok { border-color: var(--feedback-success-icon); }
-.caixa-sucesso { background: var(--cor-sucesso-claro); border: 1px solid var(--cor-sucesso); border-radius: var(--raio-cartao); padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--cor-sucesso); }
-.caixa-sucesso strong { color: var(--cor-texto); }
-.caixa-aviso { background: var(--cor-aviso-claro); border-radius: var(--raio-cartao); padding: 0.8rem 1.1rem; font-size: 0.9rem; }
+/* Caixa de sucesso (ex.: exclusão concluída): par success container / on-container, ícone de 32px. */
+.caixa-sucesso { background: var(--feedback-success-container); border: 1px solid var(--feedback-success-icon); border-radius: var(--raio-cartao); padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--feedback-success-on-container); }
+.caixa-sucesso > span:first-child { color: var(--feedback-success-icon); }
+.caixa-sucesso > span:first-child svg { width: 32px; height: 32px; }
+.caixa-sucesso strong { color: inherit; font-size: 18px; }
+.caixa-aviso { background: var(--feedback-warning-container); color: var(--feedback-warning-on-container); border-radius: var(--raio-cartao); padding: 0.8rem 1.1rem; font-size: 14px; }
 
 /* ---------- Abas ---------- */
 .abas { display: flex; gap: 0.4rem; border-bottom: 2px solid var(--cor-painel); }
