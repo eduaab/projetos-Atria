@@ -147,8 +147,8 @@ public class CargaRoteiroTeste implements CommandLineRunner {
     private final GeradorHashComprovante geradorHash;
     private final Clock clock;
 
-    private final Random aleatorio = new Random(2026);
-    private int protocolos = 0;
+    private Random aleatorio;
+    private int protocolos;
 
     public CargaRoteiroTeste(LojistaRepository lojistaRepository, PlataformaRepository plataformaRepository,
                              ConexaoRepository conexaoRepository, UsuarioRepository usuarioRepository,
@@ -183,6 +183,8 @@ public class CargaRoteiroTeste implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (lojistaRepository.count() > 0) return;
+        aleatorio = new Random(2026); // mesma semente a cada carga: o reinício devolve exatamente os mesmos dados
+        protocolos = 0;
         LocalDateTime agora = LocalDateTime.now(clock);
 
         Lojista lojista = lojistaRepository.save(new Lojista("Flor de Lis Moda", "flor-de-lis-moda", "Moda feminina",

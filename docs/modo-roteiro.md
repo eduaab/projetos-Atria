@@ -21,8 +21,10 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=roteiro"
 ```
 
 - O app começa em **23/10/2026, 09:30**, e o relógio anda normalmente a partir daí.
-- Os dados ficam só na memória. **Para voltar ao início entre um participante e outro, é preciso reiniciar o app.**
-  Fechar e abrir a página não basta.
+- Os dados ficam só na memória do servidor. Fechar e abrir a página não volta nada ao início.
+- **Entre um participante e outro:** abrir `/#/moderador` (por exemplo `http://localhost:8080/#/moderador`) e clicar em
+  "Reiniciar dados do teste". Isso apaga o que foi feito, volta o relógio para 23/10/2026, 09:30 e recarrega os dados
+  do roteiro, sem desligar o servidor. A página não aparece no menu; fora do modo roteiro ela só mostra um aviso.
 - Sem `-Dspring-boot.run.profiles=roteiro`, o app sobe com os dados de sempre.
 
 ### O que o participante vê
@@ -61,10 +63,16 @@ A coluna "Modo normal" diz se a mudança também altera o app fora do modo rotei
 | `static/js/core/relogio.js` | Novo. Pergunta a hora ao servidor (`/api/health`) uma vez, ao abrir o app, e usa a hora dele se a diferença passar de 5 minutos. | Na prática não muda (uma chamada a mais ao abrir) |
 | `static/js/main.js` | Espera o `sincronizarRelogio()` antes de iniciar as rotas. | Idem |
 | `static/js/pages/home.js` | Saudação ("Bom dia!") e mês inicial do calendário usam a hora do servidor, não a do computador. | Não muda quando os relógios batem |
-| `test/.../ModoRoteiroIntegracaoTest.java` | Novo. Sobe o app no modo roteiro e confere a ordem do Quadro de avisos, os números e o pedido do Roberto. | — |
+| `config/RelogioSimulado.java` | Novo. Relógio do modo roteiro que pode voltar à data simulada (usado pelo reinício). | Não muda |
+| `repository/memoria/RepositorioMemoria.java` | Novo método `limpar()`: apaga os dados e volta a contagem de IDs para 1. Só o reinício do roteiro chama. | Não muda |
+| `seed/ReinicioRoteiro.java` | Novo. Limpa todos os repositórios, volta o relógio e roda de novo a carga do roteiro. | Não muda |
+| `controller/RoteiroController.java` | Novo, só no modo roteiro: `GET /api/roteiro` (situação) e `POST /api/roteiro/reiniciar`. Fora do modo roteiro as rotas não existem (404). | Não muda |
+| `dto/response/RoteiroResponse.java` | Novo. Resposta das rotas acima. | Não muda |
+| `static/js/main.js` | Também registra a rota `#/moderador`, fora do menu. | A rota existe, mas só mostra um aviso |
+| `test/.../ModoRoteiroIntegracaoTest.java` | Novo. Sobe o app no modo roteiro e confere a ordem do Quadro de avisos, os números e o pedido do Roberto; exclui o Roberto, reinicia e confere que tudo voltou. | — |
 | `test/.../controller/AlertaControllerTest.java` | Ajustado ao `AlertaResponse` com dois campos a mais. | — |
 
-Todos os testes passam (`mvn test`: 118 testes, 0 falhas).
+Todos os testes passam (`mvn test`: 119 testes, 0 falhas).
 
 ### Para a equipe de CC decidir
 
@@ -75,8 +83,8 @@ Todos os testes passam (`mvn test`: 118 testes, 0 falhas).
 3. **Campos novos no `AlertaResponse`.** São opcionais e ficam no fim do record.
 4. **Botão "Executar varredura" (Central de alertas).** No modo roteiro, ele cria o aviso do Roberto. Se um
    participante clicar, a Home muda. Pode valer esconder o botão no modo roteiro.
-5. **Reinício entre participantes.** Hoje só reiniciando o servidor. Uma rota que recarregue os dados do roteiro
-   facilitaria o teste em um servidor hospedado (ver abaixo).
+5. **Rota de reinício sem senha.** Qualquer pessoa que souber o endereço `/#/moderador` pode reiniciar os dados.
+   Para um teste com link público por alguns dias, é aceitável; para algo permanente, precisaria de proteção.
 
 ## Mudanças de design nesta branch (pasta `static`)
 
@@ -84,6 +92,8 @@ Todos os testes passam (`mvn test`: 118 testes, 0 falhas).
 |---|---|
 | `js/components/alertCard.js` | O card mostra a prioridade sempre, e o prazo junto quando houver ("Prioridade alta · Venceu há 25 dias"). A linha "quem · onde" usa o nome da ex-funcionária e o canal da solicitação. |
 | `js/components/calendar.js` | O dia de hoje vem da hora do servidor. |
+| `js/pages/moderador.js` e `js/services/roteiroService.js` | Novos. Página do moderador com o botão "Reiniciar dados do teste" (com confirmação) e a lista do que fazer antes de cada participante. |
+| `css/components.css` | Estilo `.lista-passos` (lista numerada da página do moderador). |
 | `css/components.css` | Caixa de sucesso (exclusão concluída): o ícone de check não tinha tamanho e ocupava a tela inteira; agora tem 32 px. A caixa e a caixa de aviso usam os pares container / on-container. Esta correção também está na branch `design-system`. |
 
 ## Hospedagem (teste remoto)
@@ -93,8 +103,10 @@ Todos os testes passam (`mvn test`: 118 testes, 0 falhas).
 - A Vercel não tem Java entre as linguagens oficiais. Mesmo rodando por contêiner, as funções podem desligar
   sozinhas ou rodar em mais de uma cópia, e cada cópia tem os próprios dados. Os dados poderiam voltar ao início
   no meio de uma sessão, ou uma exclusão sumir de uma tela para a outra.
-- Melhor um serviço que mantenha **um único servidor ligado** (o app já lê a porta da variável `PORT`), reiniciado
-  pelo painel do serviço entre um participante e outro, ou com uma rota de reinício do modo roteiro.
+- Melhor um serviço que mantenha **um único servidor ligado** (o app já lê a porta da variável `PORT`), com o modo
+  roteiro ligado. O reinício entre participantes é feito pela página `/#/moderador`.
+- Como os dados são compartilhados, **só uma sessão por vez** no mesmo servidor. Para sessões ao mesmo tempo,
+  seria preciso um servidor para cada moderador.
 
 ## Commits
 

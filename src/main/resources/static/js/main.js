@@ -10,6 +10,7 @@ import conexoes from './pages/conexoes.js';
 import mapeamento from './pages/mapeamento.js';
 import relatorios from './pages/relatorios.js';
 import painel from './pages/painel.js';
+import moderador from './pages/moderador.js';
 
 const MENU = [
     { rota: 'home', rotulo: 'Home', icone: 'casa' },
@@ -35,6 +36,7 @@ registrar('conexoes', conexoes, 'conexoes');
 registrar('conexoes/:slug', conexoes, 'conexoes');
 registrar('mapeamento', mapeamento, 'conexoes');
 registrar('relatorios', relatorios, 'relatorios');
+registrar('moderador', moderador, null); // teste com usuários: fora do menu
 
 await sincronizarRelogio();
 iniciar(document.getElementById('app'));

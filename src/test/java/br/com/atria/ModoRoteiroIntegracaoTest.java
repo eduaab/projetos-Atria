@@ -8,6 +8,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -46,5 +47,23 @@ class ModoRoteiroIntegracaoTest {
                 .andExpect(jsonPath("$[0].nome").value("Roberto Lucas Almeida"));
         mockMvc.perform(get("/api/solicitacoes"))
                 .andExpect(jsonPath("$[?(@.protocolo == 'ATR-4K8Q2M7T')].diasRestantes").value(4));
+    }
+
+    @Test
+    void reinicioDesfazAExclusaoEVoltaAoInicioDoRoteiro() throws Exception {
+        mockMvc.perform(post("/api/titulares/1/exclusao").contentType("application/json").content("{\"confirmacao\": true}"))
+                .andExpect(status().isCreated());
+        mockMvc.perform(get("/api/titulares").param("busca", "Roberto Lucas"))
+                .andExpect(jsonPath("$").isEmpty());
+
+        mockMvc.perform(post("/api/roteiro/reiniciar"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.agora").value(org.hamcrest.Matchers.startsWith("2026-10-23T09:3")));
+
+        mockMvc.perform(get("/api/titulares").param("busca", "Roberto Lucas"))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].nome").value("Roberto Lucas Almeida"));
+        quadroDeAvisosSegueAOrdemDoRoteiro();
+        robertoTemAExclusaoDoRoteiro();
     }
 }

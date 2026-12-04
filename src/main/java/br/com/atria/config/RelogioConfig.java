@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.time.Clock;
-import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
@@ -21,9 +20,7 @@ public class RelogioConfig {
         String fuso = propriedades.fusoHorario() != null
                 ? propriedades.fusoHorario()
                 : "America/Sao_Paulo";
-        Clock sistema = Clock.system(ZoneId.of(fuso));
-        if (dataSimulada == null || dataSimulada.isBlank()) return sistema;
-        Duration deslocamento = Duration.between(LocalDateTime.now(sistema), LocalDateTime.parse(dataSimulada.trim()));
-        return Clock.offset(sistema, deslocamento);
+        if (dataSimulada == null || dataSimulada.isBlank()) return Clock.system(ZoneId.of(fuso));
+        return new RelogioSimulado(ZoneId.of(fuso), LocalDateTime.parse(dataSimulada.trim()));
     }
 }

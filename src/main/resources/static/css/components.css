@@ -555,3 +555,7 @@
 .ad-selo--ruim { background: #fbe4e4; color: #a12a2a; }
 @media (max-width: 700px) { .ad-linha { grid-template-columns: 1fr; } }
 .painel__corpo .leitura { margin-top: 0.6rem; }
+
+/* Lista numerada de passos (página do moderador do teste com usuários). */
+.lista-passos { display: flex; flex-direction: column; gap: 8px; padding-left: 1.4rem; color: var(--text-secondary); }
+.lista-passos li::marker { color: var(--text-primary); font-weight: 700; }

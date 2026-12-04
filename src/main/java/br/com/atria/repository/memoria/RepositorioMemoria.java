@@ -45,6 +45,12 @@ public abstract class RepositorioMemoria<T extends Identificavel> implements Cru
         return dados.size();
     }
 
+    /** Apaga tudo e volta a contagem de IDs para 1. Usado só para reiniciar os dados do modo roteiro. */
+    public void limpar() {
+        dados.clear();
+        sequencia.set(0);
+    }
+
     protected List<T> filtrar(Predicate<T> criterio) {
         return dados.values().stream()
                 .filter(criterio)
