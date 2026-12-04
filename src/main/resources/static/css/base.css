@@ -75,17 +75,18 @@ html, body { height: 100%; }
 
 body {
     font-family: var(--fonte);
-    font-size: 15px;
+    font-size: 14px; /* Text - Small */
     line-height: 1.45;
     color: var(--cor-texto);
     background: var(--cor-fundo);
     -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { color: var(--cor-roxo-titulo); line-height: 1.2; }
-h1 { font-size: 1.6rem; font-weight: 700; }
-h2 { font-size: 1.15rem; font-weight: 700; }
-h3 { font-size: 1rem; font-weight: 700; }
+/* Escala de títulos do Figma (Inter Bold): Title 24 / 22 / 20 / 18 / 14. */
+h1, h2, h3 { color: var(--text-primary); line-height: 1.2; font-weight: 700; }
+h1 { font-size: 24px; } /* Title - Large: título da página */
+h2 { font-size: 20px; } /* Title - Medium: título de painel */
+h3 { font-size: 18px; } /* Title - Small: subtítulo dentro do painel */
 
 a { color: var(--text-link); }
 a:not([class]):hover { color: var(--text-link-hover); }

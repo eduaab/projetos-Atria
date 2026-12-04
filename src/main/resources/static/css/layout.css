@@ -39,7 +39,7 @@
 @keyframes surgir { from { opacity: 0.5; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
 .cabecalho-pagina { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--espaco-2); flex-wrap: wrap; }
-.cabecalho-pagina p { color: var(--cor-texto-secundario); }
+.cabecalho-pagina p { color: var(--text-secondary); font-size: 16px; } /* Text - Medium */
 .sobretitulo { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand-default) !important; font-weight: 700; }
 
 .grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-3); }
@@ -50,7 +50,7 @@
 /* Painel: profundidade por tom (bg-surface) e borda sutil, sem sombra. */
 .painel { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--raio-painel); padding: 26px 29px; display: flex; flex-direction: column; gap: var(--espaco-2); min-width: 0; }
 .painel__cabecalho { display: flex; justify-content: space-between; align-items: center; gap: var(--espaco-2); flex-wrap: wrap; }
-.painel__subtitulo { color: var(--cor-texto-secundario); font-size: 0.9rem; margin-top: -0.6rem; }
+.painel__subtitulo { color: var(--text-secondary); font-size: 14px; margin-top: -0.6rem; }
 
 .linha-acoes { display: flex; gap: var(--espaco-1); flex-wrap: wrap; align-items: center; }
 .barra-filtros { display: flex; gap: var(--espaco-1); flex-wrap: wrap; align-items: center; }
