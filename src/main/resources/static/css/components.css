@@ -193,19 +193,31 @@
 .status-remocao--feito { color: var(--cor-sucesso); }
 
 /* ---------- Badges ---------- */
-.badge { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.75rem; font-weight: 700; white-space: nowrap; background: var(--cor-painel-suave); color: var(--cor-texto-secundario); }
-.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+/* Componente "Badge" do Figma: pílula com ponto de 7px, texto 14 Bold.
+   Cores: par container/on-container de cada família (o ponto usa a cor do texto). */
+.badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    border-radius: 999px; padding: 3px 10px 3px 9px;
+    font-size: 14px; font-weight: 700; line-height: normal; white-space: nowrap;
+    background: var(--bg-elevated); color: var(--text-secondary);
+}
+.badge::before { content: ''; width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: currentColor; }
 .badge--sem-ponto::before { display: none; }
-.badge--alta { background: var(--cor-erro-claro); color: var(--cor-prioridade-alta); }
-.badge--media { background: var(--cor-aviso-claro); color: var(--cor-prioridade-media); }
-.badge--baixa { background: var(--cor-lilas-claro); color: var(--cor-prioridade-baixa); }
-.badge--sucesso { background: var(--cor-sucesso-claro); color: var(--cor-sucesso); }
-/* Badge neutro (contagem "30 encontrados", período): bg-elevated, texto 12 Regular em text-secondary. */
-.badge--neutro { background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; font-weight: 400; line-height: normal; padding: 3px 10px 3px 9px; }
-.badge--verde { background: var(--cor-sucesso-claro); color: var(--cor-prazo-verde); }
-.badge--amarelo { background: var(--cor-aviso-claro); color: var(--cor-prazo-amarelo); }
-.badge--laranja { background: var(--cor-aviso-claro); color: var(--cor-prazo-laranja); }
-.badge--vermelho { background: var(--cor-erro-claro); color: var(--cor-prazo-vermelho); }
+/* Prioridade e status */
+.badge--alta { background: var(--feedback-error-container); color: var(--feedback-error-on-container); }
+.badge--media { background: var(--feedback-warning-container); color: var(--feedback-warning-on-container); }
+.badge--baixa { background: var(--brand-subtle); color: var(--brand-subtle-text); }
+.badge--sucesso { background: var(--feedback-success-container); color: var(--feedback-success-on-container); }
+.badge--neutro { background: var(--bg-elevated); color: var(--text-secondary); }
+/* Contagem e período (badge neutro sem ponto): 12 Regular. */
+.badge--neutro.badge--sem-ponto { font-size: 12px; font-weight: 400; }
+/* Prazo: verde > 7 dias, amarelo 3–7, laranja = urgente (até 2), vermelho = vencido. */
+.badge--verde { background: var(--feedback-success-container); color: var(--feedback-success-on-container); }
+.badge--amarelo { background: var(--feedback-warning-container); color: var(--feedback-warning-on-container); }
+.badge--laranja { background: var(--feedback-urgent-container); color: var(--feedback-urgent-on-container); }
+.badge--vermelho { background: var(--feedback-error-container); color: var(--feedback-error-on-container); }
+/* Na linha de cliente o Figma usa o badge menor (12 Regular). */
+.linha-branca--pilula .badge { font-size: 12px; font-weight: 400; }
 .chip { display: inline-block; background: var(--cor-lilas-claro); color: var(--cor-roxo-titulo); border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.75rem; font-weight: 600; margin: 0.1rem 0.15rem 0 0; }
 
 /* ---------- Banner do perfil ---------- */
