@@ -1,5 +1,6 @@
 import { html } from '../core/dom.js';
 import { chaveDia } from '../core/format.js';
+import { agora } from '../core/relogio.js';
 import { icone } from './icons.js';
 
 const SEMANA = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
@@ -12,7 +13,7 @@ export function calendario(mes, prazos, diaSelecionado) {
     prazos.forEach(p => porDia.set(p.prazo, [...(porDia.get(p.prazo) || []), p]));
     const primeiroDia = new Date(mes.getFullYear(), mes.getMonth(), 1);
     const totalDias = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
-    const hoje = chaveDia(new Date());
+    const hoje = chaveDia(agora());
 
     const dias = [];
     for (let i = 0; i < primeiroDia.getDay(); i++) dias.push(html`<span></span>`);

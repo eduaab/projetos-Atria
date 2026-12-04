@@ -1,5 +1,6 @@
 import { $, comBotaoOcupado, debounce, html, on, render } from '../core/dom.js';
 import { data } from '../core/format.js';
+import { agora } from '../core/relogio.js';
 import { navegar } from '../core/router.js';
 import { toast } from '../core/toast.js';
 import { obterDashboard } from '../services/dashboardService.js';
@@ -21,14 +22,14 @@ const RELATORIOS = [
 ];
 
 function saudacao() {
-    const hora = new Date().getHours();
+    const hora = agora().getHours();
     if (hora < 12) return 'Bom dia!';
     return hora < 18 ? 'Boa tarde!' : 'Boa noite!';
 }
 
 export default {
     mount(el) {
-        const estado = { mes: new Date(), prazos: [], diaSelecionado: null };
+        const estado = { mes: agora(), prazos: [], diaSelecionado: null };
 
         render(el, html`
             <header class="cabecalho-pagina">

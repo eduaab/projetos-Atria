@@ -37,8 +37,9 @@ export function cardAlerta(alerta) {
         titulo: alerta.titulo,
         subtitulo: alerta.titularNome ? `${alerta.titularNome} · ${local}` : local,
         rotulo: `${alerta.statusDescricao} · ${dataHora(alerta.criadoEm)} · ${plural(alerta.clientesAfetados, 'cliente afetado', 'clientes afetados')}`,
-        destaque: alerta.diasRestantes !== null && alerta.diasRestantes !== undefined
-            ? textoPrazo(alerta.diasRestantes) : `Prioridade ${alerta.prioridade === 'MEDIA' ? 'média' : alerta.prioridade.toLowerCase()}`,
+        // Prioridade sempre visível; nos prazos LGPD, o prazo vem junto (o card "Alertas de prioridade alta" conta os dois tipos).
+        destaque: [`Prioridade ${alerta.prioridade === 'MEDIA' ? 'média' : alerta.prioridade.toLowerCase()}`,
+            alerta.diasRestantes !== null && alerta.diasRestantes !== undefined ? textoPrazo(alerta.diasRestantes) : ''].filter(Boolean).join(' · '),
         botao: html`<button class="botao botao--contorno-branco" data-acao="ver-alerta" data-id="${alerta.id}">Visualizar</button>`,
     });
 }

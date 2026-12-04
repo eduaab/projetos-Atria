@@ -1,4 +1,5 @@
 import { iniciar, registrar } from './core/router.js';
+import { sincronizarRelogio } from './core/relogio.js';
 import { html, render } from './core/dom.js';
 import { icone } from './components/icons.js';
 import home from './pages/home.js';
@@ -35,4 +36,5 @@ registrar('conexoes/:slug', conexoes, 'conexoes');
 registrar('mapeamento', mapeamento, 'conexoes');
 registrar('relatorios', relatorios, 'relatorios');
 
+await sincronizarRelogio();
 iniciar(document.getElementById('app'));

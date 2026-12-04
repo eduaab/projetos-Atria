@@ -1,3 +1,4 @@
+import { agora } from './relogio.js';
 const FORMATO_DATA = new Intl.DateTimeFormat('pt-BR');
 const FORMATO_DATA_HORA = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 const FORMATO_MOEDA = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -20,7 +21,7 @@ export function textoPrazo(dias) {
 }
 
 export function tempoRelativo(iso) {
-    const minutos = Math.round((Date.now() - paraData(iso).getTime()) / 60000);
+    const minutos = Math.round((agora().getTime() - paraData(iso).getTime()) / 60000);
     if (minutos < 60) return `há ${plural(Math.max(minutos, 1), 'minuto', 'minutos')}`;
     const horas = Math.round(minutos / 60);
     if (horas < 48) return `há ${horas} h`;
