@@ -200,7 +200,8 @@
 .badge--media { background: var(--cor-aviso-claro); color: var(--cor-prioridade-media); }
 .badge--baixa { background: var(--cor-lilas-claro); color: var(--cor-prioridade-baixa); }
 .badge--sucesso { background: var(--cor-sucesso-claro); color: var(--cor-sucesso); }
-.badge--neutro { background: var(--cor-painel-suave); color: var(--cor-texto-secundario); }
+/* Badge neutro (contagem "30 encontrados", período): bg-elevated, texto 12 Regular em text-secondary. */
+.badge--neutro { background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; font-weight: 400; line-height: normal; padding: 3px 10px 3px 9px; }
 .badge--verde { background: var(--cor-sucesso-claro); color: var(--cor-prazo-verde); }
 .badge--amarelo { background: var(--cor-aviso-claro); color: var(--cor-prazo-amarelo); }
 .badge--laranja { background: var(--cor-aviso-claro); color: var(--cor-prazo-laranja); }
