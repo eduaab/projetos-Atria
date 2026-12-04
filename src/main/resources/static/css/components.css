@@ -291,15 +291,15 @@
 .rolagem { max-height: 420px; overflow-y: auto; padding-right: 0.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
 
 /* ---------- Cards de status (ANPD / marketplace) ---------- */
-.cartao-status { border-radius: var(--raio-painel); padding: 1.6rem; min-height: 220px; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; text-align: center; box-shadow: var(--sombra-suave); }
-.cartao-status h2 { align-self: flex-start; }
-.cartao-status--ok { background: var(--cor-sucesso-fundo); color: var(--cor-texto-invertido); }
-.cartao-status--ok h2 { color: var(--cor-texto-invertido); }
-.cartao-status--pendente { background: var(--cor-terracota); color: var(--cor-texto-invertido); }
-.cartao-status--pendente h2 { color: var(--cor-texto-invertido); }
-.cartao-status__icone { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.22); margin-top: auto; }
+/* Cartões de status (Riscos): sem versão escura no Figma; usam os pares solid / on-solid,
+   como os cards de alerta. O botão de contorno segue o par do cartão. */
+.cartao-status { border-radius: var(--raio-painel); padding: 1.6rem; min-height: 220px; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; text-align: center; background: var(--pilula-fundo); color: var(--pilula-texto); }
+.cartao-status h2 { align-self: flex-start; color: inherit; }
+.cartao-status--ok { --pilula-fundo: var(--feedback-success-solid); --pilula-texto: var(--feedback-success-on-solid); }
+.cartao-status--pendente { --pilula-fundo: var(--feedback-error-solid); --pilula-texto: var(--feedback-error-on-solid); }
+.cartao-status__icone { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px solid currentColor; margin-top: auto; }
 .cartao-status__icone svg { width: 36px; height: 36px; }
-.cartao-status__contagem { font-size: 2rem; font-weight: 800; }
+.cartao-status__contagem { font-size: 24px; font-weight: 700; }
 .cartao-status .botao { margin-bottom: auto; }
 
 /* ---------- Tabela ---------- */
