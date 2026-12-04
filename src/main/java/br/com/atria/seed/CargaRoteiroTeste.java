@@ -73,9 +73,10 @@ import java.util.Set;
  *     <li>Acesso não revogado de ex-funcionário — Patrícia Lima no Mercado Livre, 30 clientes afetados (alta)</li>
  *     <li>Reclamação não atendida no WhatsApp — Larissa Gomes Teixeira (alta)</li>
  *     <li>Pedido não enviado na Nuvemshop — Priscila Andrade Moraes (média, em análise)</li>
- *     <li>Prazo LGPD: Exclusão — Roberto Lucas Almeida, vence em 4 dias (média). Pela regra de prioridade, ele fica
- *     à frente da Portabilidade da Gabriela Nunes Pacheco, que vence em 9 dias (baixa) e vai para a Central de alertas.</li>
+ *     <li>Prazo LGPD: Portabilidade — Gabriela Nunes Pacheco, via e-mail, vence em 9 dias (baixa)</li>
  * </ol>
+ * O pedido do Roberto chega depois da última varredura de alertas, então ainda não tem aviso: o participante precisa
+ * encontrá-lo pela busca ou pela lista de Clientes. (O botão "Executar varredura" da Central de alertas cria o aviso.)
  * Tarefa 2: Roberto Lucas Almeida, solicitação ATR-4K8Q2M7T (Exclusão, Instagram, aberta em 12/10/2026, pendente),
  * dados no WhatsApp, Instagram, TikTok Shop e Nuvemshop.
  */
@@ -198,6 +199,7 @@ public class CargaRoteiroTeste implements CommandLineRunner {
 
         alertaService.executarVarredura();
         marcarPedidoDaPriscilaEmAnalise();
+        abrirPedidoDoRoberto(titulares.get(0), plataformas);
         LOG.info("Modo roteiro: dados do teste com usuários carregados ({} titulares, {} alertas, hoje = {}).",
                 titularRepository.count(), alertaRepository.count(), agora.toLocalDate());
     }
@@ -236,10 +238,10 @@ public class CargaRoteiroTeste implements CommandLineRunner {
         return conexoes;
     }
 
-    /** Patrícia Lima saiu em 04/09/2026: o acesso ao Instagram foi revogado, o do Mercado Livre ficou ativo. */
+    /** Patrícia Lima saiu em 06/10/2026: o acesso ao Instagram foi revogado, o do Mercado Livre ficou ativo. */
     private void criarUsuariosEAcessos(Lojista lojista, Map<String, Conexao> conexoes, LocalDateTime agora) {
         LocalDateTime inicio = agora.minusMonths(8);
-        LocalDateTime desligamento = data(2026, 9, 4, 18, 0);
+        LocalDateTime desligamento = data(2026, 10, 6, 18, 0);
         Usuario dona = salvarUsuario(lojista, "Juliana Ferraz", "juliana@flordelis.exemplo.com", PapelUsuario.DONO, inicio, null);
         Usuario atendente = salvarUsuario(lojista, "Camila Rocha", "camila@flordelis.exemplo.com", PapelUsuario.ATENDENTE, inicio.plusMonths(1), null);
         Usuario estoquista = salvarUsuario(lojista, "Diego Santos", "diego@flordelis.exemplo.com", PapelUsuario.ESTOQUISTA, inicio.plusMonths(2), null);
@@ -332,9 +334,6 @@ public class CargaRoteiroTeste implements CommandLineRunner {
     }
 
     private void criarSolicitacoes(List<Titular> titulares, Map<String, Plataforma> plataformas) {
-        Titular roberto = titulares.get(0);
-        abrirSolicitacao(roberto, TipoSolicitacao.EXCLUSAO, CanalOrigem.INSTAGRAM, plataformas.get("instagram"),
-                data(2026, 10, 12, 10, 14), StatusSolicitacao.PENDENTE, PROTOCOLO_ROBERTO);
         abrirSolicitacao(titulares.get(1), TipoSolicitacao.EXCLUSAO, CanalOrigem.WHATSAPP, plataformas.get("whatsapp"),
                 data(2026, 9, 13, 16, 40), StatusSolicitacao.PENDENTE, null);
         abrirSolicitacao(titulares.get(5), TipoSolicitacao.PORTABILIDADE, CanalOrigem.EMAIL, null,
@@ -344,6 +343,11 @@ public class CargaRoteiroTeste implements CommandLineRunner {
         SolicitacaoLgpd acesso = abrirSolicitacao(mariana, TipoSolicitacao.ACESSO, CanalOrigem.INSTAGRAM, plataformas.get("instagram"),
                 data(2026, 8, 20, 9, 30), StatusSolicitacao.PENDENTE, null);
         concluirComEvidencia(acesso, MascaradorCpf.mascarar(mariana.getCpf()), List.of("Instagram", "Mercado Livre"), data(2026, 8, 28, 15, 0));
+    }
+
+    private void abrirPedidoDoRoberto(Titular roberto, Map<String, Plataforma> plataformas) {
+        abrirSolicitacao(roberto, TipoSolicitacao.EXCLUSAO, CanalOrigem.INSTAGRAM, plataformas.get("instagram"),
+                data(2026, 10, 12, 10, 14), StatusSolicitacao.PENDENTE, PROTOCOLO_ROBERTO);
     }
 
     private SolicitacaoLgpd abrirSolicitacao(Titular titular, TipoSolicitacao tipo, CanalOrigem canal, Plataforma plataformaDoCanal,
@@ -368,12 +372,9 @@ public class CargaRoteiroTeste implements CommandLineRunner {
         evidenciaRepository.save(new Evidencia(solicitacao.getId(), quando, cpfMascarado, plataformas, hash, solicitacao.getProtocolo()));
     }
 
-    /**
-     * Só as duas pendências do roteiro ficam abertas. A reclamação da Larissa é anterior ao desligamento da Patrícia
-     * para o Quadro de avisos seguir a ordem do roteiro (entre alertas de mesma prioridade, o mais recente vem antes).
-     */
+    /** Só as duas pendências do roteiro ficam abertas: a reclamação da Larissa e o pedido da Priscila. */
     private void criarPendencias(Lojista lojista, List<Titular> titulares, Map<String, Plataforma> plataformas) {
-        pendencia(lojista, titulares.get(3), plataformas.get("whatsapp"), TipoPendencia.RECLAMACAO_PENDENTE, data(2026, 9, 2, 14, 20));
+        pendencia(lojista, titulares.get(3), plataformas.get("whatsapp"), TipoPendencia.RECLAMACAO_PENDENTE, data(2026, 10, 21, 14, 20));
         pendencia(lojista, titulares.get(4), plataformas.get("nuvemshop"), TipoPendencia.PEDIDO_NAO_ENVIADO, data(2026, 10, 20, 16, 5));
     }
 
@@ -418,7 +419,7 @@ public class CargaRoteiroTeste implements CommandLineRunner {
         conexoes.forEach((slug, conexao) -> auditar(lojista, AcaoAuditoria.CONEXAO_CRIADA,
                 "Conexão com " + plataformas.get(slug).getNome() + " autorizada.", "Conexao", conexao.getId(), conexao.getConectadaEm()));
         auditar(lojista, AcaoAuditoria.ACESSO_REVOGADO, "Acesso de Patrícia Lima ao Instagram revogado.", "Acesso", null,
-                data(2026, 9, 4, 18, 0));
+                data(2026, 10, 6, 18, 0));
         solicitacaoRepository.findAll().stream().filter(s -> !s.isAberta()).forEach(s -> auditar(lojista,
                 AcaoAuditoria.SOLICITACAO_CONCLUIDA, "Solicitação " + s.getProtocolo() + " (" + s.getTipo().getDescricao()
                         + ") concluída com comprovante.", "SolicitacaoLgpd", s.getId(), s.getConcluidaEm()));

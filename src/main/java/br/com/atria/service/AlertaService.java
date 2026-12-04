@@ -32,6 +32,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 /** Central de Alertas: varredura (monitoramento simulado), consulta e mudança de status. */
@@ -40,7 +41,7 @@ public class AlertaService {
     private static final Comparator<Alerta> ORDEM_DE_ATENCAO = Comparator
             .comparing(Alerta::isAberto).reversed()
             .thenComparing(Alerta::getPrioridade)
-            .thenComparing(Alerta::getCriadoEm, Comparator.reverseOrder());
+            .thenComparing(Alerta::getCriadoEm); // mesma prioridade: o que espera há mais tempo vem antes
 
     private final AlertaRepository alertaRepository;
     private final PendenciaCanalRepository pendenciaRepository;
@@ -163,13 +164,17 @@ public class AlertaService {
         Plataforma plataforma = alerta.getPlataformaId() == null ? null : plataformaService.buscarOpcional(alerta.getPlataformaId()).orElse(null);
         Long acessoRevogavel = alerta.getTipoOrigem() == OrigemAlerta.ACESSO
                 && acessoService.buscar(alerta.getOrigemId()).filter(Acesso::isAtivo).isPresent() ? alerta.getOrigemId() : null;
-        Long diasRestantes = alerta.getTipoOrigem() == OrigemAlerta.SOLICITACAO
-                ? solicitacaoService.buscarOpcional(alerta.getOrigemId()).filter(SolicitacaoLgpd::isAberta)
-                        .map(s -> calculadoraPrazo.diasRestantes(s.getPrazo())).orElse(null)
+        Optional<SolicitacaoLgpd> solicitacao = alerta.getTipoOrigem() == OrigemAlerta.SOLICITACAO
+                ? solicitacaoService.buscarOpcional(alerta.getOrigemId()) : Optional.empty();
+        Long diasRestantes = solicitacao.filter(SolicitacaoLgpd::isAberta)
+                .map(s -> calculadoraPrazo.diasRestantes(s.getPrazo())).orElse(null);
+        String canal = solicitacao.map(s -> s.getCanalOrigem().getDescricao()).orElse(null);
+        String responsavel = alerta.getTipoOrigem() == OrigemAlerta.ACESSO
+                ? acessoService.buscar(alerta.getOrigemId()).map(a -> acessoService.usuarioDe(a).getNome()).orElse(null)
                 : null;
         return mapper.paraResponse(alerta, plataforma,
                 alerta.getTitularId() == null ? null : titularService.buscarEntidade(alerta.getTitularId()),
-                acessoRevogavel, diasRestantes);
+                acessoRevogavel, diasRestantes, responsavel, canal);
     }
 
     private List<Alerta> detectarOcorrencias(LocalDateTime agora) {

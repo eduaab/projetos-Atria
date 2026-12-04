@@ -58,6 +58,6 @@ class AlertaControllerTest {
         return new AlertaResponse(5L, TipoAlerta.CLIENTE_SEM_RESPOSTA, "Cliente sem resposta", Prioridade.MEDIA, status,
                 status.getDescricao(), "Cliente sem resposta no Instagram", "Cliente aguarda resposta.", "instagram", "Instagram",
                 OrigemAlerta.PENDENCIA, "Pendência de canal", 3L, 1, 2L, "Ana", "ana@exemplo.com", null, null,
-                AGORA.minusHours(6), AGORA);
+                AGORA.minusHours(6), AGORA, null, null);
     }
 }

@@ -14,9 +14,12 @@ public class AlertaMapper {
      * @param titular           titular afetado (pode ser nulo)
      * @param acessoRevogavelId id do acesso que ainda pode ser revogado, quando o alerta for de acesso
      * @param diasRestantes     dias até o prazo, quando o alerta for de solicitação LGPD
+     * @param responsavelNome   quem tem o acesso indevido, quando o alerta for de acesso
+     * @param canalDescricao    canal de origem, quando o alerta for de solicitação LGPD
      */
     public AlertaResponse paraResponse(Alerta alerta, Plataforma plataforma, Titular titular,
-                                       Long acessoRevogavelId, Long diasRestantes) {
+                                       Long acessoRevogavelId, Long diasRestantes,
+                                       String responsavelNome, String canalDescricao) {
         return new AlertaResponse(alerta.getId(), alerta.getTipo(), alerta.getTipo().getDescricao(),
                 alerta.getPrioridade(), alerta.getStatus(), alerta.getStatus().getDescricao(),
                 alerta.getTitulo(), alerta.getDescricao(),
@@ -25,6 +28,7 @@ public class AlertaMapper {
                 alerta.getClientesAfetados(),
                 titular == null ? null : titular.getId(), titular == null ? null : titular.getNomeExibicao(),
                 titular == null ? null : titular.getEmail(),
-                acessoRevogavelId, diasRestantes, alerta.getCriadoEm(), alerta.getResolvidoEm());
+                acessoRevogavelId, diasRestantes, alerta.getCriadoEm(), alerta.getResolvidoEm(),
+                responsavelNome, canalDescricao);
     }
 }
