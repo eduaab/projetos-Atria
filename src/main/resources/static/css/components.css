@@ -165,7 +165,20 @@
     border-radius: var(--raio-cartao);
     padding: 0.8rem 1.4rem;
 }
-.linha-branca--pilula { border-radius: var(--raio-pilula); }
+/* Componente "Linha de cliente" do Figma: pílula bg-elevated sobre o painel, sem borda. */
+.linha-branca--pilula { border: 0; border-radius: var(--raio-pilula); background: var(--bg-elevated); padding: 13px 22px; }
+.linha-branca--pilula .linha-branca__principal { gap: 16px; }
+.linha-branca--pilula .linha-branca__textos { gap: 2px; font-size: 14px; line-height: normal; }
+.linha-branca--pilula .linha-branca__textos strong { font-weight: 700; color: var(--text-primary); }
+.linha-branca--pilula .linha-branca__textos span { font-size: 14px; color: var(--text-secondary); }
+.linha-branca--pilula .linha-branca__lado { gap: 10px; }
+/* Avatar com iniciais: brand-default com text-on-brand (o par do Figma, brand-subtle, fica em 2,56:1). */
+.linha-branca--pilula .avatar {
+    width: 40px; height: 40px; border: 0;
+    display: grid; place-items: center;
+    background: var(--brand-default); color: var(--text-on-brand);
+    font-size: 16px; font-weight: 600; letter-spacing: -0.02em; line-height: 1;
+}
 .linha-branca--conectada { border: 2px solid var(--cor-sucesso); }
 .linha-branca__principal { display: flex; align-items: center; gap: 1rem; min-width: 0; }
 .linha-branca__textos { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
