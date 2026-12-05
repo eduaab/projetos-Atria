@@ -12,6 +12,11 @@
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/tema-claro.css">
+    <script>
+        // Aplica o tema salvo antes de desenhar a página, para não piscar no escuro.
+        try { if (localStorage.getItem('atria-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}
+    </script>
 </head>
 <body>
 <div class="app">
@@ -20,6 +25,7 @@
         <nav aria-label="Navegação principal">
             <ul class="menu" id="menu"></ul>
         </nav>
+        <button type="button" class="botao-tema" id="botao-tema"></button>
         <p class="sidebar__rodape" id="nome-loja"></p>
     </aside>
     <main class="principal" id="app" tabindex="-1"></main>

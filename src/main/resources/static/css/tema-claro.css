@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Atria — modo claro
+   O padrão é o modo escuro do design system (tokens.css). Com
+   <html data-tema="claro">, os mesmos roles recebem as cores claras do
+   protótipo original. Componentes e telas não mudam: continuam usando só os roles.
+   ========================================================================== */
+
+:root[data-tema="claro"] {
+    color-scheme: light;
+
+    /* Fundos e superfícies */
+    --bg-base: #f6f6f9;
+    --bg-surface: #e6e6e6;
+    --bg-surface-hover: #efeff2;
+    --bg-elevated: #ffffff;
+
+    /* Texto */
+    --text-primary: #1e1b24;
+    --text-secondary: #555555;
+    --text-tertiary: #5f5f5f;
+    --text-disabled: #9a9a9a;
+    --text-link: #4b3f5c;
+    --text-link-hover: #2f2640;
+    --text-on-brand: #ffffff;
+    --text-on-brand-pressed: #ffffff;
+    --text-on-accent: #ffffff;
+
+    /* Bordas */
+    --border-default: #dddddd;
+    --border-strong: #b8b8b8;
+    --border-focus: #76688a;
+
+    /* Marca (roxo) */
+    --brand-default: #76688a;
+    --brand-hover: #66597a;
+    --brand-pressed: #574b6a;
+    --brand-subtle: #ece8f1;
+    --brand-subtle-text: #4b3f5c;
+    --brand-disabled: #e6e6e6;
+
+    /* Acento */
+    --accent-default: #557e46;
+    --accent-hover: #476b3a;
+    --accent-pressed: #3a5830;
+    --accent-subtle: #e7f5e9;
+    --accent-subtle-text: #2f5a26;
+
+    /* Feedback — erro */
+    --feedback-error-default: #bf4c26;
+    --feedback-error-solid: #bf4c26;
+    --feedback-error-on-solid: #ffffff;
+    --feedback-error-container: #fff1f1;
+    --feedback-error-on-container: #9f2d2d;
+    --feedback-error-text: #9f2d2d;
+    --feedback-error-icon: #b3261e;
+
+    /* Feedback — sucesso */
+    --feedback-success-default: #418233;
+    --feedback-success-solid: #418233;
+    --feedback-success-on-solid: #ffffff;
+    --feedback-success-container: #e7f5e9;
+    --feedback-success-on-container: #2f5a26;
+    --feedback-success-text: #357029;
+    --feedback-success-icon: #418233;
+
+    /* Feedback — atenção */
+    --feedback-warning-default: #c9871f;
+    --feedback-warning-solid: #e0a43a;
+    --feedback-warning-on-solid: #1e1b24;
+    --feedback-warning-container: #fff6e5;
+    --feedback-warning-on-container: #6b4a00;
+    --feedback-warning-text: #8a5e00;
+    --feedback-warning-icon: #b98b00;
+
+    /* Feedback — prazo urgente */
+    --feedback-urgent-solid: #e0742a;
+    --feedback-urgent-on-solid: #1e1b24;
+    --feedback-urgent-container: #fdebdd;
+    --feedback-urgent-on-container: #8a3f10;
+    --feedback-urgent-text: #a84f14;
+    --feedback-urgent-icon: #e0742a;
+
+    /* Feedback — informação */
+    --feedback-info-default: #4b6fc4;
+    --feedback-info-solid: #4b6fc4;
+    --feedback-info-on-solid: #ffffff;
+    --feedback-info-container: #eaf0fb;
+    --feedback-info-on-container: #23407f;
+    --feedback-info-text: #2f55a8;
+    --feedback-info-icon: #4b6fc4;
+
+    /* Apelidos de base.css que não seguem um role só */
+    --cor-roxo-titulo: #4b3f5c;
+    --cor-texto-invertido: #ffffff;
+    --cor-prioridade-baixa: #7b7f9e;
+
+    /* Gráficos (paleta validada para daltonismo no fundo claro) */
+    --cor-grafico-1: #cd5730;
+    --cor-grafico-2: #4b6fc4;
+    --cor-grafico-unica: #817295;
+
+    /* No claro, a profundidade volta a usar sombra leve */
+    --sombra-suave: 0 4px 14px rgba(30, 27, 36, 0.06);
+    --sombra-media: 0 8px 25px rgba(30, 27, 36, 0.14);
+    --sombra-ativo: 0 4px 10px rgba(60, 45, 80, 0.28);
+}
+
+/* Menu lateral lilás, como no protótipo original (um tom mais escuro, para o texto branco ter contraste 4,5:1) */
+:root[data-tema="claro"] .sidebar { background: #7d6d92; border-right-color: transparent; }
+:root[data-tema="claro"] .menu__item,
+:root[data-tema="claro"] .sidebar__rodape,
+:root[data-tema="claro"] .botao-tema { color: #ffffff; }
+:root[data-tema="claro"] .menu__item:hover,
+:root[data-tema="claro"] .botao-tema:hover { background: rgba(255, 255, 255, 0.18); }
+:root[data-tema="claro"] .menu__item.ativo,
+:root[data-tema="claro"] .menu__item.ativo:hover { background: #5f5273; color: #ffffff; box-shadow: var(--sombra-ativo); }
+:root[data-tema="claro"] .botao-tema { border-color: rgba(255, 255, 255, 0.55); }
+:root[data-tema="claro"] .botao-tema:focus-visible { outline-color: #ffffff; }

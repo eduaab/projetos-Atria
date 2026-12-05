@@ -2,6 +2,7 @@ import { iniciar, registrar } from './core/router.js';
 import { sincronizarRelogio } from './core/relogio.js';
 import { html, render } from './core/dom.js';
 import { icone } from './components/icons.js';
+import { iniciarBotaoTema } from './core/tema.js';
 import home from './pages/home.js';
 import clientes from './pages/clientes.js';
 import alertas from './pages/alertas.js';
@@ -39,4 +40,5 @@ registrar('relatorios', relatorios, 'relatorios');
 registrar('moderador', moderador, null); // teste com usuários: fora do menu
 
 await sincronizarRelogio();
+iniciarBotaoTema(document.getElementById('botao-tema'));
 iniciar(document.getElementById('app'));
