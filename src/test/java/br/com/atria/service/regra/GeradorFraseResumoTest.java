@@ -33,7 +33,7 @@ class GeradorFraseResumoTest {
                 new ItemResumo(RECLAMACAO_PENDENTE, "Shopee"),
                 new ItemResumo(PRAZO_LGPD, null)));
 
-        assertThat(frase).isEqualTo("Você tem 2 reclamações não atendidas na Shopee e 1 solicitação LGPD com prazo correndo.");
+        assertThat(frase).isEqualTo("Você tem 2 reclamações não atendidas na Shopee e 1 solicitação LGPD perto do prazo ou vencida.");
     }
 
     @Test

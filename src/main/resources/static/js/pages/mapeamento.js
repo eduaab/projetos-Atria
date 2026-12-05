@@ -1,5 +1,5 @@
 import { $, html, on, render } from '../core/dom.js';
-import { dataHora } from '../core/format.js';
+import { dataHora, plural } from '../core/format.js';
 import { listarPlataformas } from '../services/conexaoService.js';
 import { listarDadosIdentificados, obterResumoMapeamento } from '../services/mapeamentoService.js';
 import { barrasHorizontais } from '../components/chart.js';
@@ -59,7 +59,7 @@ export default {
         const carregarTabela = () => comEstados($('#mapa-tabela', el), () => listarDadosIdentificados({
             plataforma: $('#filtro-plataforma', el).value, tipo: $('#filtro-tipo', el).value,
         }), dados => render($('#mapa-tabela', el), dados.length ? html`
-            <p class="painel__subtitulo" style="margin-top:0">${dados.length} registro(s)</p>
+            <p class="painel__subtitulo" style="margin-top:0">${plural(dados.length, 'registro', 'registros')}</p>
             <div class="tabela-rolagem" style="max-height:480px;overflow-y:auto"><table class="tabela">
                 <thead><tr><th>Cliente</th><th>CPF</th><th>Plataforma</th><th>Tipo de dado</th><th>Encontrado em</th></tr></thead>
                 <tbody>${dados.map(d => html`<tr><td><a href="#/clientes/${d.titularId}">${d.titularNome}</a></td><td class="codigo">${d.cpfMascarado}</td>

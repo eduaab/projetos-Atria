@@ -1,5 +1,5 @@
 import { $, $$, comBotaoOcupado, esperar, html, on, render } from '../core/dom.js';
-import { data, dataHora, moeda } from '../core/format.js';
+import { data, dataHora, moeda, plural } from '../core/format.js';
 import { navegar } from '../core/router.js';
 import { toast } from '../core/toast.js';
 import {
@@ -59,7 +59,7 @@ function montarLista(el) {
     const carregarClientes = () => {
         const busca = $('#clientes-busca', el).value.trim();
         return comEstados($('#clientes-lista', el), () => buscarTitulares(busca), lista => {
-            $('#clientes-total', el).textContent = `${lista.length} encontrado(s)`;
+            $('#clientes-total', el).textContent = plural(lista.length, 'encontrado', 'encontrados');
             render($('#clientes-lista', el), lista.length ? html`${lista.map(linhaCliente)}`
                 : estadoVazio('Nenhum titular encontrado. Titulares anonimizados não aparecem na busca.', 'busca'));
         });
@@ -204,7 +204,7 @@ async function iniciarExclusao(el, id, recarregar) {
             <div class="grade-2">
                 <div><h3>Será apagado</h3><ul class="lista-check lista-check--apagar">
                     ${previa.dadosApagados.map(c => html`<li>${icone('x')}<span><strong>${c.campo}:</strong> ${c.valor || '—'}</span></li>`)}
-                    <li>${icone('x')}<span>Vínculos com ${previa.plataformas.length} plataforma(s)</span></li></ul></div>
+                    <li>${icone('x')}<span>Vínculos com ${plural(previa.plataformas.length, 'plataforma', 'plataformas')}</span></li></ul></div>
                 <div><h3>Será preservado</h3><ul class="lista-check lista-check--manter">
                     ${previa.dadosPreservados.map(item => html`<li>${icone('check')}<span>${item}</span></li>`)}</ul></div>
             </div>

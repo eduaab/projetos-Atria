@@ -65,7 +65,7 @@ function montarLista(el) {
         if (alvo.dataset.acao === 'varredura') {
             comBotaoOcupado(alvo, 'Varrendo plataformas...', executarVarredura)
                 .then(r => {
-                    toast(r.alertasCriados ? `${plural(r.alertasCriados, 'novo alerta', 'novos alertas')} encontrado(s).`
+                    toast(r.alertasCriados ? `${plural(r.alertasCriados, 'novo alerta encontrado', 'novos alertas encontrados')}.`
                         : 'Varredura concluída: nenhum alerta novo.', 'sucesso');
                     carregar();
                 })

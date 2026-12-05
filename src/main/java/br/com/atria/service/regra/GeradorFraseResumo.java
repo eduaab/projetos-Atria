@@ -25,7 +25,7 @@ public class GeradorFraseResumo {
             TipoAlerta.RECLAMACAO_PENDENTE, new String[]{"reclamação não atendida", "reclamações não atendidas"},
             TipoAlerta.PEDIDO_NAO_ENVIADO, new String[]{"pedido não enviado", "pedidos não enviados"},
             TipoAlerta.ACESSO_NAO_REVOGADO, new String[]{"acesso de ex-funcionário não revogado", "acessos de ex-funcionários não revogados"},
-            TipoAlerta.PRAZO_LGPD, new String[]{"solicitação LGPD com prazo correndo", "solicitações LGPD com prazo correndo"});
+            TipoAlerta.PRAZO_LGPD, new String[]{"solicitação LGPD perto do prazo ou vencida", "solicitações LGPD perto do prazo ou vencidas"});
 
     public String gerar(List<ItemResumo> itens) {
         if (itens.isEmpty()) return SEM_PENDENCIAS;

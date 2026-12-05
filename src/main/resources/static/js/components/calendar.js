@@ -1,5 +1,5 @@
 import { html } from '../core/dom.js';
-import { chaveDia } from '../core/format.js';
+import { chaveDia, plural } from '../core/format.js';
 import { agora } from '../core/relogio.js';
 import { icone } from './icons.js';
 
@@ -25,7 +25,7 @@ export function calendario(mes, prazos, diaSelecionado) {
             chave === hoje ? 'calendario__dia--hoje' : '',
             nivel ? `calendario__dia--prazo calendario__dia--${nivel.toLowerCase()}` : '',
             chave === diaSelecionado ? 'calendario__dia--selecionado' : ''].join(' ');
-        const rotulo = doDia.length ? `${dia}: ${doDia.length} prazo(s)` : String(dia);
+        const rotulo = doDia.length ? `${dia}: ${plural(doDia.length, 'prazo', 'prazos')}` : String(dia);
         dias.push(html`<button class="${classes}" data-acao="selecionar-dia" data-dia="${chave}" aria-label="${rotulo}">${dia}</button>`);
     }
 

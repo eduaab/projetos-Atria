@@ -1,5 +1,6 @@
 package br.com.atria.service;
 
+import br.com.atria.service.regra.Plural;
 import br.com.atria.model.Acesso;
 import br.com.atria.model.Alerta;
 import br.com.atria.model.DetalhePendencia;
@@ -94,7 +95,7 @@ public class FabricaAlertas {
     public Alerta deAcesso(Acesso acesso, Usuario usuario, Plataforma plataforma, int clientesExpostos) {
         String descricao = usuario.getNome() + " (" + usuario.getPapel().getDescricao() + ") foi desligado(a) em "
                 + FormatoData.data(usuario.getDataDesligamento()) + ", mas ainda tem acesso " + ConcordanciaPlataforma.comPreposicao(plataforma.getNome())
-                + " pela Atria. Revogue o acesso para proteger os dados de " + clientesExpostos + " cliente(s).";
+                + " pela Atria. Revogue o acesso para proteger os dados de " + Plural.de(clientesExpostos, "cliente", "clientes") + ".";
         return new Alerta(usuario.getLojistaId(), plataforma.getId(), null, TipoAlerta.ACESSO_NAO_REVOGADO,
                 classificador.classificar(OcorrenciaRisco.deAcessoNaoRevogado()),
                 "Acesso não revogado de ex-funcionário", descricao, clientesExpostos,
@@ -103,8 +104,8 @@ public class FabricaAlertas {
 
     public Alerta deSolicitacao(SolicitacaoLgpd solicitacao, Titular titular) {
         long dias = calculadoraPrazo.diasRestantes(solicitacao.getPrazo());
-        String situacao = dias < 0 ? "venceu há " + Math.abs(dias) + " dia(s)"
-                : dias == 0 ? "vence hoje" : "vence em " + dias + " dia(s)";
+        String situacao = dias < 0 ? "venceu há " + Plural.de(Math.abs(dias), "dia", "dias")
+                : dias == 0 ? "vence hoje" : "vence em " + Plural.de(dias, "dia", "dias");
         String descricao = "Solicitação " + solicitacao.getProtocolo()
                 + " (recebida via " + solicitacao.getCanalOrigem().getDescricao() + ") " + situacao
                 + ". Prazo: " + FormatoData.data(solicitacao.getPrazo()) + ".";
