@@ -3,6 +3,7 @@ import { sincronizarRelogio } from './core/relogio.js';
 import { html, render } from './core/dom.js';
 import { icone } from './components/icons.js';
 import { iniciarBotaoTema } from './core/tema.js';
+import { obterDashboard } from './services/dashboardService.js';
 import home from './pages/home.js';
 import clientes from './pages/clientes.js';
 import alertas from './pages/alertas.js';
@@ -42,3 +43,6 @@ registrar('moderador', moderador, null); // teste com usuários: fora do menu
 await sincronizarRelogio();
 iniciarBotaoTema(document.getElementById('botao-tema'));
 iniciar(document.getElementById('app'));
+
+// Nome da loja no rodapé do menu em qualquer tela, e não só depois de abrir a Home.
+obterDashboard().then(d => { document.getElementById('nome-loja').textContent = d.nomeLoja; }).catch(() => {});
