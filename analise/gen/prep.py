@@ -2,6 +2,7 @@
 import re, json, numpy as np, pandas as pd
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent; RAW=R/"data/raw"; CLN=R/"data/clean"; CORE=R/"data/core"; DOCS=R/"docs"
+CLN.mkdir(parents=True,exist_ok=True)
 log=[]
 def L(tabela,passo,antes,depois,motivo): log.append(dict(tabela=tabela,passo=passo,linhas_antes=antes,linhas_depois=depois,afetadas=antes-depois if antes!=depois else None,decisao=motivo))
 # ---------- pedidos

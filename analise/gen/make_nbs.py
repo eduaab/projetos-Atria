@@ -4,7 +4,7 @@ N=Path(__file__).resolve().parent.parent/"notebooks"
 def nb(cells,name):
     n=nbf.v4.new_notebook(); n.metadata["kernelspec"]={"name":"python3","display_name":"Python 3","language":"python"}
     n.cells=[nbf.v4.new_markdown_cell(t) if k=="m" else nbf.v4.new_code_cell(t) for k,t in cells]; nbf.write(n,N/name)
-SETUP='''import pandas as pd, numpy as np, matplotlib.pyplot as plt, warnings; warnings.filterwarnings("ignore")
+SETUP='''import pandas as pd, numpy as np, matplotlib.pyplot as plt, warnings, os; warnings.filterwarnings("ignore"); os.makedirs("../out/fig",exist_ok=True)
 plt.rcParams.update({"figure.dpi":110,"axes.spines.top":False,"axes.spines.right":False,"font.size":10})
 D="../data/core/"; ped=pd.read_csv(D+"fato_pedido.csv",parse_dates=["data_pedido"]); conv=pd.read_csv(D+"fato_conversa.csv",parse_dates=["iniciada_em"])
 post=pd.read_csv(D+"fato_post_instagram.csv",parse_dates=["publicado_em"]); plat=pd.read_csv(D+"dim_plataforma.csv").set_index("plataforma_id"); loja=pd.read_csv(D+"dim_loja.csv",parse_dates=["data_adocao_atria"])
@@ -45,17 +45,42 @@ plt.colorbar(im); plt.tight_layout(); plt.savefig("../out/fig/eda_corr.png"); pl
 t=c.groupby("faixa",observed=True).converteu_7d.agg(["mean","size"]).round(3); display(t)
 ax=t["mean"].mul(100).plot.bar(color="#E45756",figsize=(6.5,3)); ax.set_ylabel("conversas que viram pedido (%)"); ax.set_title("Conversão por tempo de primeira resposta"); plt.tight_layout(); plt.savefig("../out/fig/eda_conv_faixa.png"); plt.show()"""),
 ("m","**Interpretação.** A conversão cai de forma monotônica conforme a resposta demora (de 37% em até 15 min para 20% depois de 24 h). É um padrão acionável: a Atria deve destacar mensagens paradas há mais de 1 hora, que são as pendências de maior retorno."),
-("m","## 7. Posts: o que gera conversa?"),
+("m","## 7. Segmentos de clientes (k-means) e visão multivariada (PCA)\nAs faixas acima agrupam conversas por uma regra que nós escolhemos. Aqui deixamos os dados formarem os grupos: cada cliente vira um vetor com recência, número de pedidos, gasto total, ticket médio, desconto médio e número de canais em que comprou. Pedidos, gasto e ticket têm cauda longa, então entram em log (`log1p`); depois tudo é padronizado (`StandardScaler`), porque o k-means usa distância e, sem isso, o gasto em reais dominaria a recência em dias."),
+("c","""from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from sklearn.metrics import silhouette_score
+vv=ped[ped.status!="CANCELADO"].dropna(subset=["cliente_id"]); ref=ped.data_pedido.max()
+rfm=vv.groupby("cliente_id").agg(recencia_dias=("data_pedido",lambda s:(ref-s.max()).days),pedidos=("pedido_id","size"),gasto=("valor_itens","sum"),ticket=("valor_itens","mean"),desconto=("desconto_pct","mean"),canais=("plataforma_id","nunique"))
+feats=["recência","pedidos (log)","gasto (log)","ticket (log)","desconto","canais"]
+Z=StandardScaler().fit_transform(np.column_stack([rfm.recencia_dias,np.log1p(rfm.pedidos),np.log1p(rfm.gasto),np.log1p(rfm.ticket),rfm.desconto.fillna(0),rfm.canais]))
+sil={k:round(silhouette_score(Z,KMeans(k,n_init=10,random_state=42).fit(Z).labels_,sample_size=5000,random_state=0),3) for k in range(2,7)}; print("silhueta por k:",sil)
+km=KMeans(4,n_init=10,random_state=42).fit(Z); rfm["segmento"]=km.labels_
+perfil=rfm.groupby("segmento").agg(clientes=("pedidos","size"),recencia_mediana=("recencia_dias","median"),pedidos_medio=("pedidos","mean"),gasto_mediano=("gasto","median"),ticket_mediano=("ticket","median"),desconto_medio=("desconto","mean"),canais_medio=("canais","mean")).round(2); display(perfil)"""),
+("c","""pca=PCA(2).fit(Z); P=pca.transform(Z); ev=pca.explained_variance_ratio_
+fig,ax=plt.subplots(1,2,figsize=(12,4.2)); cores=["#4C78A8","#F58518","#54A24B","#E45756"]
+amostra=np.random.default_rng(0).choice(len(P),4000,replace=False)
+for k in range(4):
+    m_=rfm.segmento.values[amostra]==k; ax[0].scatter(P[amostra][m_,0],P[amostra][m_,1],s=6,alpha=.45,color=cores[k],label=f"segmento {k}")
+ax[0].set_xlabel(f"PC1 ({ev[0]:.0%} da variância)"); ax[0].set_ylabel(f"PC2 ({ev[1]:.0%})"); ax[0].legend(markerscale=3,fontsize=8); ax[0].set_title("Clientes no plano das 2 componentes (amostra de 4.000)")
+cargas=pd.DataFrame(pca.components_.T,index=feats,columns=["PC1","PC2"]).round(2)
+im=ax[1].imshow(cargas,cmap="RdBu_r",vmin=-1,vmax=1); ax[1].set_xticks([0,1],["PC1","PC2"]); ax[1].set_yticks(range(len(feats)),feats)
+for i in range(len(feats)):
+    for j in range(2): ax[1].text(j,i,cargas.iloc[i,j],ha="center",va="center",fontsize=8)
+ax[1].set_title("Peso de cada variável nas componentes"); plt.colorbar(im,ax=ax[1]); plt.tight_layout(); plt.savefig("../out/fig/eda_segmentos_pca.png"); plt.show()
+print("variância explicada:",ev.round(3))"""),
+("m","**Interpretação.** A silhueta é mais alta com k = 2 (0,39), mas dois grupos só separam “quem volta” de “quem não volta”. De 3 a 6 grupos a silhueta fica estável (~0,26–0,27), então escolhemos **k = 4**, o menor número que gera perfis acionáveis. Os segmentos são: **(0) recorrentes omnichannel**, ~2,6 mil clientes com ~4,8 pedidos, gasto mediano de ~R$ 795 e compras em 2 canais em média; **(1) compra única de ticket baixo**, ~4,2 mil clientes com uma compra de ~R$ 90; **(2) ocasionais de ticket alto**, o maior grupo (~6,8 mil), com ticket mediano de ~R$ 245; **(3) caçadores de desconto**, ~3,1 mil clientes com desconto médio de 10% (contra 2–4% nos outros) e a maior recência (~290 dias sem comprar). No PCA, a **PC1 (43%)** é um eixo de fidelidade: pedidos, gasto e canais pesam juntos. A **PC2 (20%)** opõe ticket alto a desconto e número de canais. Os grupos se sobrepõem no plano (silhueta modesta): são tendências, não fronteiras rígidas. Para a Atria, o segmento 0 é quem mais aparece em várias plataformas (e mais precisa de identidade unificada) e o segmento 3 é o alvo natural de reativação."),
+("m","## 8. Posts: o que gera conversa?"),
 ("c","""post["salv_comp"]=post.salvamentos+post.compartilhamentos
 g=post.groupby("tipo").agg(posts=("post_id","size"),alcance_med=("alcance","median"),eng=("taxa_engajamento","median"),conversas=("conversas_48h_atribuidas","mean")).round(3); display(g)
 print("corr(salvamentos+compart., conversas 48h) =",post[["salv_comp","conversas_48h_atribuidas"].copy()].corr().iloc[0,1].round(2),"| corr(curtidas, conversas) =",post[["curtidas","conversas_48h_atribuidas"]].corr().iloc[0,1].round(2))"""),
 ("m","**Interpretação.** Reels e carrosséis geram muito mais conversas do que foto. Salvamentos+compartilhamentos têm correlação 0,97 com as conversas em 48 h; curtidas também têm correlação alta (0,84), porque posts de mais alcance recebem mais de tudo. Para separar o que é sinal de intenção do que é só alcance, usamos regressão múltipla no notebook 02."),
-("m","## 8. Antes e depois, sem se enganar\nUma comparação simples “antes vs depois” da Atria mistura efeito da ferramenta com sazonalidade e tendência. Comparamos as lojas que adotaram com a loja de controle (diferença em diferenças)."),
+("m","## 9. Antes e depois, sem se enganar\nUma comparação simples “antes vs depois” da Atria mistura efeito da ferramenta com sazonalidade e tendência. Comparamos as lojas que adotaram com a loja de controle (diferença em diferenças)."),
 ("c","""c2=conv.merge(loja[["loja_id","data_adocao_atria","grupo"]],on="loja_id"); c2["tri"]=c2.iniciada_em.dt.to_period("Q")
 r=c2.groupby(["tri","grupo"]).tempo_primeira_resposta_min.median().unstack().round(0); display(r)
 ax=r.plot(marker="o",figsize=(8,3.2),color=["#999","#4C78A8"]); ax.set_ylabel("mediana da 1ª resposta (min)"); ax.set_title("Tempo de resposta: lojas com Atria vs controle"); plt.tight_layout(); plt.savefig("../out/fig/eda_did.png"); plt.show()"""),
 ("m","**Interpretação.** De 2025T1 a 2025T3 as lojas que vão adotar ficam na faixa de ~230–250 min, perto do controle (~210–250). A partir de 2025T4 (primeiras adoções) a linha das lojas com Atria desce para ~105–140 min em 2026, enquanto o controle fica em ~260–275. Atenção: a linha “tratada” junta lojas com datas de adoção diferentes (cada uma entra no efeito em seu momento) e o controle também oscila com o acaso; o detalhamento por loja, com data de adoção, está no painel."),
-("m","## Resumo dos achados\n1. Margem varia muito por canal (~33–34% nos marketplaces clássicos, 43% no TikTok Shop e 48% na loja própria); receita sozinha engana.\n2. Tendência de alta e sazonalidade moderada: comparações simples antes/depois são perigosas.\n3. Resposta rápida está associada a mais conversão.\n4. Reels e carrosséis geram muito mais conversas que fotos; salvamentos/compartilhamentos acompanham de perto as conversas.\n5. Lojas com Atria respondem mais rápido que o controle, depois da adoção.")],"01_eda.ipynb")
+("m","## Resumo dos achados\n1. Margem varia muito por canal (~33–34% nos marketplaces clássicos, 43% no TikTok Shop e 48% na loja própria); receita sozinha engana.\n2. Tendência de alta e sazonalidade moderada: comparações simples antes/depois são perigosas.\n3. Resposta rápida está associada a mais conversão.\n4. Reels e carrosséis geram muito mais conversas que fotos; salvamentos/compartilhamentos acompanham de perto as conversas.\n5. Os clientes formam 4 segmentos (recorrentes omnichannel, compra única barata, ocasionais de ticket alto e caçadores de desconto); só o primeiro compra em mais de um canal.\n6. Lojas com Atria respondem mais rápido que o controle, depois da adoção.")],"01_eda.ipynb")
 nb([("m","""# 02 · Regressão — o que explica o quê?
 Duas perguntas, duas regressões:
 1. **Tempo de resposta → probabilidade de a conversa virar pedido** (logística, efeito de cada fator).
@@ -90,7 +115,7 @@ for k,v in {"intencao":"compra","canal":"whatsapp","cliente_recorrente":0,"orige
 pr=ml.predict(base); fig,ax=plt.subplots(figsize=(6.5,3.6)); ax.plot(g/60,pr*100,color="#E45756",lw=2); ax.set_xlabel("horas até a 1ª resposta"); ax.set_ylabel("chance de virar pedido (%)"); ax.set_title("Cliente novo, WhatsApp, intenção de compra"); plt.tight_layout(); plt.savefig("../out/fig/reg_logit_curva.png"); plt.show()
 print(pr.iloc[[0,20,70,199]].round(3).values)"""),
 ("m","**Leitura.** O coeficiente de `log_resp` é negativo e muito significativo: dobrar o tempo de resposta multiplica as chances de virar pedido por ~0,82, mantidos os demais fatores. A curva mostra que a queda é mais forte logo nas primeiras horas (cerca de 71% no primeiro minuto, 49% em ~2,5 h, 34% em 24 h, para cliente novo no WhatsApp com intenção de compra), o que sugere uma regra simples: **responder em até 1 hora**. Origem em post (+0,51) e horário noturno (+0,24) ajudam; a intenção é o fator dominante (compra vs reclamação). O coeficiente de cliente recorrente deixa de ser significativo (p = 0,82) porque o valor histórico já carrega essa informação (as duas variáveis se correlacionam em 0,55)."),
-("m","## Limitações\n- Dados simulados: os coeficientes refletem as relações que plantamos, com ruído; o objetivo é demonstrar o método e a leitura, não estimar o mundo real.\n- Regressão mostra associação; a causalidade do tempo de resposta é sustentada aqui pelo desenho com loja de controle (EDA, seção 8).")],"02_regressao.ipynb")
+("m","## Limitações\n- Dados simulados: os coeficientes refletem as relações que plantamos, com ruído; o objetivo é demonstrar o método e a leitura, não estimar o mundo real.\n- Regressão mostra associação; a causalidade do tempo de resposta é sustentada aqui pelo desenho com loja de controle (EDA, seção 9).")],"02_regressao.ipynb")
 nb([("m","""# 03 · Classificadores
 **Modelo 1 — “esta conversa vira pedido em 7 dias?”** (regressão logística vs. árvore de decisão/boosting).
 **Modelo 2 — “este pedido vai virar reclamação ou cancelamento?”** (classe desbalanceada → precisão/recall e curva PR).
