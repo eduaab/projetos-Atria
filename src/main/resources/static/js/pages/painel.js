@@ -138,8 +138,8 @@ export default {
                     <div class="kpi"><span>Já eram da casa</span><strong>${fmt.num(c.recorrentes)}</strong></div>
                     <div class="kpi"><span>Voltam em até 90 dias</span><strong>${fmt.pct(c.taxaRecompra90d)}</strong><small class="kpi__var"><span>captados há 3 a 12 meses</span></small></div></div>
                 <div class="grade-2 grade-2--solta">
-                    <div><h3>Quem compra em mais de um canal vale mais?</h3><div class="tabela-rolagem"><table class="tabela"><caption class="visualmente-oculto">Segmentos de clientes</caption>
-                        <thead><tr><th>Segmento</th><th>Clientes</th><th>Pedidos no histórico</th><th>Gasto médio no histórico</th></tr></thead>
+                    <div><h3>Quem compra em mais de um canal vale mais?</h3><p class="painel__subtitulo painel__subtitulo--solto">Médias por cliente, em todo o histórico.</p><div class="tabela-rolagem"><table class="tabela"><caption class="visualmente-oculto">Segmentos de clientes</caption>
+                        <thead><tr><th>Segmento</th><th>Clientes</th><th>Pedidos</th><th>Gasto médio</th></tr></thead>
                         <tbody>${c.segmentos.map(s => html`<tr><td>${s.nome}</td><td>${fmt.num(s.clientes)}</td><td>${fmt.num(s.pedidosPorCliente)}</td><td>${fmt.moeda(s.gastoMedio)}</td></tr>`)}</tbody></table></div></div>
                     <div><h3>Principais cidades</h3>${barras({ titulo: 'Clientes por cidade', itens: c.cidades.map(x => ({ rotulo: x.cidade, valor: x.clientes })) })}</div></div>
                 ${leitura(c.leitura)}`);
