@@ -1,5 +1,7 @@
 # Atria · app de Análise e Visualização de Dados (Streamlit)
 
+**Acesse:** [https://projetos-atria-avd.streamlit.app/](https://projetos-atria-avd.streamlit.app/)
+
 Vitrine da parte de AVD do projeto. O **Painel** do app da Atria continua sendo a tela do lojista; este app mostra o método para quem avalia a análise: preparação dos dados, exploração, segmentos de clientes, regressão, classificadores e o efeito da Atria com loja de controle.
 
 ## Páginas

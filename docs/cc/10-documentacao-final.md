@@ -65,7 +65,7 @@ simulação com efeitos plantados ─► exportações “sujas” por plataform
 
 ### App Streamlit
 
-Sete páginas (Início, Preparação dos dados, Análise exploratória, Segmentos de clientes, Regressão, Classificadores, Efeito Atria), descritas no entregável 7. Para ver: `streamlit run analise/streamlit/app.py` ou o endereço publicado no Community Cloud (preencher depois da publicação: `https://____.streamlit.app`).
+Sete páginas (Início, Preparação dos dados, Análise exploratória, Segmentos de clientes, Regressão, Classificadores, Efeito Atria), descritas no entregável 7. Para ver: `streamlit run analise/streamlit/app.py` ou o endereço publicado: **[https://projetos-atria-avd.streamlit.app/](https://projetos-atria-avd.streamlit.app/)**.
 
 ![App Streamlit: classificadores](img/streamlit/classificadores.png)
 

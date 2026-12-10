@@ -2,6 +2,8 @@
 
 Mapa de onde está cada entregável da trilha de CC no repositório.
 
+**App de Análise e Visualização de Dados (Streamlit):** [https://projetos-atria-avd.streamlit.app/](https://projetos-atria-avd.streamlit.app/)
+
 | # | Entregável | Onde está |
 |---|---|---|
 | 1 | Plano de análise: dados, métricas, visualizações, perguntas, objetivos da comunicação visual e justificativa dos gráficos | [01-plano-de-analise.md](01-plano-de-analise.md) |

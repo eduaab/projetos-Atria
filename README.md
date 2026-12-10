@@ -1,5 +1,12 @@
 # Atria
 
+> ## 📊 Análise e Visualização de Dados: acesse o app
+> **[https://projetos-atria-avd.streamlit.app/](https://projetos-atria-avd.streamlit.app/)**
+>
+> App interativo (Streamlit) com toda a parte de AVD do projeto: preparação dos dados, análise exploratória, segmentos de clientes, regressão, classificadores e efeito da Atria.
+> Se aparecer “This app has gone to sleep”, clique em **“Yes, get this app back up!”** e espere cerca de 1 minuto.
+> Documentação dos entregáveis de CC: [`docs/cc`](docs/cc/README.md).
+
 Plataforma de **governança de dados** para donos de pequenas e médias lojas de moda. A ideia é ser a primeira tela que o lojista abre no dia: um painel único reúne as pendências de todas as plataformas (Mercado Livre, Shopee, Shein, Nuvemshop, TikTok Shop, WhatsApp Business e Instagram) e gera alertas objetivos, com contexto e prioridade:
 
 > "Você tem 1 cliente sem resposta no Instagram, 1 reclamação não atendida no WhatsApp e 2 pedidos não enviados no Mercado Livre."

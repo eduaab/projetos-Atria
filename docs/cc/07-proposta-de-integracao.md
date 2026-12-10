@@ -9,7 +9,7 @@ A análise chega ao usuário por dois caminhos, cada um com o seu público:
 | Camada | Público | Ferramenta | Onde |
 |---|---|---|---|
 | **Produto** | o lojista, que precisa decidir o que fazer hoje | tela **Painel** do app da Atria (Spring Boot + HTML/CSS/JS), publicada como contêiner Docker no **Render** | `#/painel` |
-| **Analítica** | quem avalia a análise e quer ver o método | app **Streamlit**, publicado no **Streamlit Community Cloud** | `analise/streamlit` ([README](../../analise/streamlit/README.md)) |
+| **Analítica** | quem avalia a análise e quer ver o método | app **Streamlit**, publicado no **Streamlit Community Cloud** | [https://projetos-atria-avd.streamlit.app/](https://projetos-atria-avd.streamlit.app/) · código em `analise/streamlit` |
 
 As duas camadas leem os **mesmos dados** (a mesma simulação, com a mesma semente), então os números batem entre o Painel, o Streamlit e os notebooks.
 
