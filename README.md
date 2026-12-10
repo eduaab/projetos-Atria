@@ -154,6 +154,10 @@ A persistência está atrás de interfaces com nomes do Spring Data, então a tr
 
 Os services, controllers, DTOs, mappers e o front-end não mudam.
 
+## Análise e Visualização de Dados
+
+A trilha de dados está em `analise/` (scripts e notebooks) e chega ao usuário por dois caminhos: a tela **Painel** do app, para o lojista, e um app **Streamlit** (`analise/streamlit`, rodar com `streamlit run analise/streamlit/app.py`), para quem avalia a análise. Os documentos de cada entregável de CC (plano de análise, plano de preparação, proposta de integração, decisões do dashboard e documentação final) estão em [`docs/cc`](docs/cc/README.md).
+
 ## Fora do escopo desta etapa
 
-Banco de dados real, autenticação, integração real com as APIs das plataformas e a trilha de Análise e Visualização de Dados (vendas, métricas, BI e classificador de ML; o `ClassificadorPrioridade` já é uma interface pensada para receber esse modelo).
+Banco de dados real, autenticação e integração real com as APIs das plataformas. A análise usa dados simulados (ver `docs/cc/02-plano-de-preparacao.md`). O `ClassificadorPrioridade` continua por regras: um modelo para a prioridade só reaprenderia a regra (ver `analise/notebooks/03_classificadores.ipynb`).
