@@ -168,3 +168,5 @@ A trilha de dados está em `analise/` (scripts e notebooks) e chega ao usuário 
 ## Fora do escopo desta etapa
 
 Banco de dados real, autenticação e integração real com as APIs das plataformas. A análise usa dados simulados (ver `docs/cc/02-plano-de-preparacao.md`). O `ClassificadorPrioridade` continua por regras: um modelo para a prioridade só reaprenderia a regra (ver `analise/notebooks/03_classificadores.ipynb`).
+
+[Declaração de Uso de IA — Atria G4](docs/Atria%20G4%20-%20Declaracao%20de%20Uso%20de%20IA%20%281%29.pdf)
